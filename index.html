@@ -154,19 +154,24 @@
     }
     .cute-finger-bubble {
       position: absolute;
-      left: -56px;
-      top: 4%;
+      right: 36%;
+      top: -10px;
+      width: max-content;
+      max-width: min(230px, 56vw);
       background: #fef08a;
       color: #163324;
       font-family: "Nanum Pen Script", "Dongle", "Jua", "Apple SD Gothic Neo", "Noto Sans KR", cursive, sans-serif;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
-      padding: 5px 10px;
+      padding: 7px 11px;
       border-radius: 14px;
       border: 1.5px solid #1b6e44;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
-      white-space: nowrap;
-      transform: rotate(-5deg);
+      white-space: normal;
+      word-break: keep-all;
+      line-height: 1.35;
+      text-align: center;
+      transform: rotate(-3deg);
       z-index: 3;
     }
     .cute-finger-bubble::after {
@@ -844,6 +849,32 @@
       const WORKLOG_CATS = ['학년부', '교무기획', '생활안전', '연구·연수', '기타'];
       const EVAL_GRADES = ['매우잘함', '잘함', '보통', '노력요함'];
       const CAL_TYPES = ['행사', '공휴일', '방학', '개인'];
+      const EDU_QUOTES = [
+        '“교육은 세상을 바꾸는 가장 강력한 무기다.” — 넬슨 만델라',
+        '“가르침은 두 번 배우는 것이다.” — 조제프 주베르',
+        '“교육은 미래를 위한 가장 좋은 여권이다.” — 말콤 X',
+        '“아이들은 작은 어른이 아니라, 스스로 자라는 씨앗이다.” — 방정환',
+        '“훌륭한 스승은 답을 주기보다 스스로 질문하게 한다.” — 소크라테스',
+        '“교육은 양동이를 채우는 것이 아니라 불을 지피는 것이다.” — 윌리엄 버틀러 예이츠',
+        '“배움에는 왕도가 없지만, 좋은 스승은 길을 밝힌다.” — 유클리드',
+        '“진정한 교사는 학생의 내면에 잠든 가능성을 깨운다.” — 마리아 몬테소리',
+        '“오늘의 가르침이 내일의 세상을 만든다.” — 존 듀이',
+        '“스승의 작은 격려 한마디가 한 아이의 평생을 바꾼다.” — 윌리엄 아서 워드',
+        '“배우는 것을 멈추지 않는 자만이 남을 가르칠 수 있다.” — 이황',
+        '“마음을 여는 교육이 지식보다 먼저다.” — 아리스토텔레스'
+      ];
+      function pickEduQuote() {
+        const key = 'smart_handbook_last_quote_idx';
+        let prev = -1;
+        try { prev = parseInt(localStorage.getItem(key), 10); } catch (e) {}
+        let idx = Math.floor(Math.random() * EDU_QUOTES.length);
+        if (EDU_QUOTES.length > 1 && idx === prev) {
+          idx = (idx + 1 + Math.floor(Math.random() * (EDU_QUOTES.length - 1))) % EDU_QUOTES.length;
+        }
+        try { localStorage.setItem(key, String(idx)); } catch (e) {}
+        return EDU_QUOTES[idx];
+      }
+      let currentLoginQuote = '';
 
       // 16종 출결 상태 (디지털 교무수첩 표준)
       const ATT_16 = [
@@ -2524,7 +2555,7 @@
       }
 
       document.getElementById('btn-logout').addEventListener('click', () => {
-        closeDrawer(); authStep = 'splash'; render();
+        closeDrawer(); currentLoginQuote = pickEduQuote(); authStep = 'splash'; render();
       });
 
       function renderAuth() {
@@ -2541,6 +2572,7 @@
 
         const t = state.teacher || { school: 'OO중학교 · 2학년 3반', name: '김하윤 선생님' };
         const isSplash = authStep === 'splash';
+        if (isSplash || !currentLoginQuote) currentLoginQuote = pickEduQuote();
 
         authView.innerHTML = `
           <div class="login-layer ${isSplash ? '' : 'fade-in'}" id="login-layer">
@@ -2562,7 +2594,7 @@
 
             <div class="login-turtle-stage">
               <div class="login-turtle-anchor">
-                <div class="cute-finger-bubble">넌 학생이고 난 선생이야</div>
+                <div class="cute-finger-bubble">${esc(currentLoginQuote || pickEduQuote())}</div>
                 <img src="${TURTLE_IMG_URI}" alt="선도부 거북이" class="login-turtle-img" />
               </div>
             </div>
