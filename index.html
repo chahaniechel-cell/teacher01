@@ -850,28 +850,35 @@
       const EVAL_GRADES = ['매우잘함', '잘함', '보통', '노력요함'];
       const CAL_TYPES = ['행사', '공휴일', '방학', '개인'];
       const EDU_QUOTES = [
+        '“교육은 백년지대계(百年之大計)다.” — 관자',
+        '“사람은 교육을 통해서만 진정한 사람이 될 수 있다.” — 임마누엘 칸트',
         '“교육은 세상을 바꾸는 가장 강력한 무기다.” — 넬슨 만델라',
-        '“가르침은 두 번 배우는 것이다.” — 조제프 주베르',
-        '“교육은 미래를 위한 가장 좋은 여권이다.” — 말콤 X',
-        '“아이들은 작은 어른이 아니라, 스스로 자라는 씨앗이다.” — 방정환',
-        '“훌륭한 스승은 답을 주기보다 스스로 질문하게 한다.” — 소크라테스',
-        '“교육은 양동이를 채우는 것이 아니라 불을 지피는 것이다.” — 윌리엄 버틀러 예이츠',
-        '“배움에는 왕도가 없지만, 좋은 스승은 길을 밝힌다.” — 유클리드',
-        '“진정한 교사는 학생의 내면에 잠든 가능성을 깨운다.” — 마리아 몬테소리',
-        '“오늘의 가르침이 내일의 세상을 만든다.” — 존 듀이',
-        '“스승의 작은 격려 한마디가 한 아이의 평생을 바꾼다.” — 윌리엄 아서 워드',
-        '“배우는 것을 멈추지 않는 자만이 남을 가르칠 수 있다.” — 이황',
-        '“마음을 여는 교육이 지식보다 먼저다.” — 아리스토텔레스'
+        '“배우고 때때로 익히면 또한 기쁘지 아니한가.” — 공자',
+        '“배움은 강요가 아니라 즐거움에서 시작된다.” — 플라톤',
+        '“한 아이를 키우려면 온 마을이 필요하다.” — 아프리카 속담',
+        '“어린이는 나라의 보배이며 미래의 주인이다.” — 방정환',
+        '“청출어람(靑出於藍), 제자가 스승보다 낫다.” — 순자',
+        '“스승의 은혜는 하늘 같아서 우러러볼수록 높아만 간다.” — 강소천',
+        '“교사는 학생의 내면에 잠든 가능성을 깨우는 사람이다.” — 마리아 몬테소리',
+        '“질문은 배움의 시작이다.” — 소크라테스',
+        '“스승은 문을 열어줄 뿐, 들어가는 것은 제자의 몫이다.” — 동양 격언'
       ];
       function pickEduQuote() {
-        const key = 'smart_handbook_last_quote_idx';
+        const key = 'smart_handbook_quote_seq';
         let prev = -1;
         try { prev = parseInt(localStorage.getItem(key), 10); } catch (e) {}
-        let idx = Math.floor(Math.random() * EDU_QUOTES.length);
-        if (EDU_QUOTES.length > 1 && idx === prev) {
-          idx = (idx + 1 + Math.floor(Math.random() * (EDU_QUOTES.length - 1))) % EDU_QUOTES.length;
+        if (isNaN(prev)) {
+          try { prev = parseInt(sessionStorage.getItem(key), 10); } catch (e) {}
         }
+        if (isNaN(prev) && typeof window.name === 'string' && window.name.startsWith('q:')) {
+          prev = parseInt(window.name.slice(2), 10);
+        }
+        const idx = isNaN(prev)
+          ? Math.floor(Math.random() * EDU_QUOTES.length)
+          : (prev + 1) % EDU_QUOTES.length;
         try { localStorage.setItem(key, String(idx)); } catch (e) {}
+        try { sessionStorage.setItem(key, String(idx)); } catch (e) {}
+        try { window.name = 'q:' + idx; } catch (e) {}
         return EDU_QUOTES[idx];
       }
       let currentLoginQuote = '';
@@ -2555,7 +2562,7 @@
       }
 
       document.getElementById('btn-logout').addEventListener('click', () => {
-        closeDrawer(); currentLoginQuote = pickEduQuote(); authStep = 'splash'; render();
+        closeDrawer(); currentLoginQuote = ''; authStep = 'splash'; render();
       });
 
       function renderAuth() {
