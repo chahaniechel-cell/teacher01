@@ -164,11 +164,11 @@
     }
     .cute-finger-bubble {
       position: absolute;
-      left: 34%;
+      left: 41%;
       right: auto;
-      bottom: calc(100% + 5px);
+      bottom: calc(100% - 10px);
       width: max-content;
-      max-width: min(220px, 58vw);
+      max-width: min(195px, 54vw);
       background: #ffffff;
       color: #111827;
       font-family: "Nanum Pen Script", "Dongle", "Jua", "Apple SD Gothic Neo", "Noto Sans KR", cursive, sans-serif;
@@ -465,9 +465,9 @@
     .card-title { font-size: 15px; font-weight: 800; color: var(--ink); display: inline-flex; align-items: center; gap: 7px; }
     .ui-ico { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--accent); }
     .btn .ui-ico, .dday-pill .ui-ico, .splash-badge .ui-ico, .roster-meta-lbl .ui-ico, .quick-btn .ui-ico { color: currentColor; }
-    .btn-soft .ui-ico, .btn-outline .ui-ico { color: var(--accent); }
+    .btn-soft .ui-ico, .btn-outline .ui-ico { color: var(--ink); }
     .btn-inline { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-    .modal-hd { font-size: 16px; font-weight: 800; margin-bottom: 10px; color: var(--accent); display: flex; align-items: center; gap: 7px; }
+    .modal-hd { font-size: 16px; font-weight: 800; margin-bottom: 10px; color: var(--ink); display: flex; align-items: center; gap: 7px; }
 
     /* Segmented View Switcher (in-page sub-mode) */
     .seg-bar {
@@ -511,7 +511,7 @@
     .btn-primary { background: var(--accent); color: var(--accent-ink); }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-accent { background: #16a34a; color: #ffffff; }
-    .btn-soft { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-strong); }
+    .btn-soft { background: var(--accent-soft); color: var(--ink); border: 1px solid var(--border-strong); }
     .btn-outline { background: var(--surface-solid); color: var(--ink); border: 1px solid var(--border-strong); }
     .btn-danger { background: #ffffff; color: #6b7280; border: 1px solid #d1d5db; }
     .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
@@ -634,7 +634,7 @@
       text-overflow: ellipsis;
       max-width: 100%;
     }
-    .cal-type-행사 { background: var(--accent-soft); color: var(--accent); }
+    .cal-type-행사 { background: var(--accent-soft); color: var(--ink); }
     .cal-type-공휴일 { background: var(--red-soft); color: var(--red-ink); }
     .cal-type-방학 { background: var(--amber-soft); color: var(--amber-ink); }
     .cal-type-개인 { background: var(--blue-soft); color: var(--blue-ink); }
@@ -655,11 +655,11 @@
       vertical-align: middle;
     }
     .tt-table th { background: var(--surface-soft); font-weight: 800; color: var(--muted); }
-    .tt-table th.today-col { background: var(--accent-soft); color: var(--accent); }
+    .tt-table th.today-col { background: #f3f4f6; color: #111827; }
     .tt-cell { cursor: pointer; min-height: 52px; transition: background 0.12s; }
-    .tt-cell:hover { background: var(--accent-soft); }
+    .tt-cell:hover { background: #f9fafb; }
     .tt-subj { font-weight: 800; color: var(--ink); font-size: 12.5px; }
-    .tt-cls { font-size: 10.5px; color: var(--accent); font-weight: 700; }
+    .tt-cls { font-size: 10.5px; color: var(--ink); font-weight: 700; }
     .tt-note { font-size: 10px; color: var(--muted); margin-top: 1px; }
 
     /* Monthly Attendance Grid */
@@ -721,7 +721,7 @@
       font-weight: 700;
     }
     .st-excused { background: var(--blue-soft); color: var(--blue-ink); }
-    .st-green { background: var(--accent-soft); color: var(--accent); }
+    .st-green { background: var(--accent-soft); color: var(--ink); }
 
     .att-btns { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
     .att-chip {
@@ -735,6 +735,29 @@
       cursor: pointer;
     }
     .att-chip.active-green { background: #16a34a; color: #fff; border-color: #15803d; }
+    .att-chip.active-clean { background: #ffffff; color: #111827; border: 1.5px solid #111827; font-weight: 800; box-shadow: 0 2px 6px rgba(17, 24, 39, 0.08); }
+    .att-chip.active-mono { background: #f3f4f6; color: #111827; border: 1.5px solid #374151; font-weight: 800; }
+    .btn-clean-active { background: #ffffff; color: #111827; border: 1.5px solid #111827; font-weight: 700; }
+    .btn-mono { background: #f3f4f6; color: #111827; border: 1px solid #d1d5db; }
+    .btn-mono:hover { background: #e5e7eb; }
+    .mono-screen .seg-btn.active { background: #ffffff; color: #111827; border: 1px solid #d1d5db; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06); }
+    .mono-screen .ui-ico { color: #4b5563; }
+    .mono-screen .pill.st-green { background: #f3f4f6; color: #111827; border: 1px solid #e5e7eb; }
+    .mono-screen .code-present { background: #f9fafb; color: #374151; border: 1px solid #e5e7eb; }
+    .mono-screen .code-late { background: #f3f4f6; color: #1f2937; border: 1px solid #d1d5db; }
+    .mono-screen .code-early { background: #e5e7eb; color: #1f2937; border: 1px solid #d1d5db; }
+    .mono-screen .code-absent { background: #d1d5db; color: #111827; border: 1px solid #9ca3af; }
+    .mono-screen .code-excused { background: #f3f4f6; color: #374151; border: 1px solid #d1d5db; }
+    .mono-screen .att-chip.active-green,
+    .mono-screen .att-chip.active-amber,
+    .mono-screen .att-chip.active-purple,
+    .mono-screen .att-chip.active-red,
+    .mono-screen .att-chip.active-blue {
+      background: #e5e7eb;
+      color: #111827;
+      border: 1.5px solid #374151;
+      font-weight: 800;
+    }
     .att-chip.active-amber { background: #d97706; color: #fff; border-color: #b45309; }
     .att-chip.active-purple { background: #7c3aed; color: #fff; border-color: #6d28d9; }
     .att-chip.active-red { background: #dc2626; color: #fff; border-color: #b91c1c; }
@@ -762,7 +785,11 @@
       gap: 8px;
     }
     .roster-card + .roster-card { margin-top: 10px; }
-    .roster-top { display: flex; align-items: flex-start; gap: 12px; }
+    .roster-top { display: flex; align-items: stretch; gap: 14px; }
+    .roster-card .id-photo-box {
+      width: 108px;
+      height: 124px;
+    }
     .id-photo-box {
       width: 74px;
       height: 94px;
@@ -777,7 +804,7 @@
       justify-content: center;
       gap: 3px;
       cursor: pointer;
-      color: var(--accent);
+      color: var(--ink);
       font-size: 11px;
       font-weight: 700;
       text-align: center;
@@ -793,7 +820,7 @@
       padding: 2px 0;
       text-align: center;
     }
-    .roster-head-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .roster-head-info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; }
     .roster-meta-row {
       display: grid;
       grid-template-columns: 72px 1fr;
@@ -806,6 +833,21 @@
     }
     .roster-meta-lbl { color: var(--muted); font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
     .roster-meta-val { color: var(--ink); word-break: break-word; }
+    .roster-phone-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      margin-top: 28px;
+      margin-left: 8px;
+      white-space: nowrap;
+    }
+    .roster-phone-lbl { color: var(--muted); font-weight: 700; flex-shrink: 0; }
+    .roster-phone-val { color: var(--ink); flex: 1; text-align: center; white-space: nowrap; letter-spacing: -0.2px; }
 
     /* Modal & Toast */
     .modal-backdrop {
@@ -900,7 +942,7 @@
     </div>
     <nav class="drawer-nav" id="drawer-nav"></nav>
     <div class="drawer-foot">
-      <div id="drawer-teacher-info" style="color:var(--accent);font-weight:800;margin-bottom:4px;"></div>
+      <div id="drawer-teacher-info" style="color:var(--ink);font-weight:800;margin-bottom:4px;"></div>
       기기 내 안전 저장 · 오프라인 지원
       <button type="button" class="btn btn-outline btn-sm" id="btn-logout" style="width:100%;margin-top:8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
@@ -930,35 +972,64 @@
       const EVAL_GRADES = ['매우잘함', '잘함', '보통', '노력요함'];
       const CAL_TYPES = ['행사', '공휴일', '방학', '개인'];
       const EDU_QUOTES = [
-        '“교육은 백년지대계(百年之大計)다.” — 관자',
+        '“배움은 때를 놓치지 않고 부지런히 익히는 데 있다.” — 이황(퇴계)',
+        '“배우는 자는 모름지기 의문을 품고 깊이 궁리해야 한다.” — 이이(율곡)',
+        '“가르침은 상대의 눈높이에 맞출 때 비로소 빛난다.” — 정약용(다산)',
+        '“백성이 배워야 나라가 바로 선다.” — 세종대왕',
+        '“교육은 나라의 기초요, 스승은 그 기둥이다.” — 안창호(도산)',
+        '“어린이는 나라의 보배이며 미래의 주인이다.” — 방정환',
+        '“오직 한없이 가지고 싶은 것은 높은 문화의 힘이다.” — 김구(백범)',
+        '“교육은 삶의 준비가 아니라 삶 그 자체다.” — 존 듀이',
+        '“교사는 아이의 내면에 잠든 가능성을 깨우는 사람이다.” — 마리아 몬테소리',
+        '“사랑 없는 교육은 뿌리 없는 나무와 같다.” — 페스탈로치',
         '“사람은 교육을 통해서만 진정한 사람이 될 수 있다.” — 임마누엘 칸트',
         '“교육은 세상을 바꾸는 가장 강력한 무기다.” — 넬슨 만델라',
-        '“배우고 때때로 익히면 또한 기쁘지 아니한가.” — 공자',
+        '“가르침의 최고 기술은 지식의 기쁨을 깨우는 것이다.” — 아인슈타인',
+        '“교육은 그릇을 채우는 것이 아니라 불꽃을 지피는 것이다.” — 소크라테스',
         '“배움은 강요가 아니라 즐거움에서 시작된다.” — 플라톤',
-        '“한 아이를 키우려면 온 마을이 필요하다.” — 아프리카 속담',
-        '“어린이는 나라의 보배이며 미래의 주인이다.” — 방정환',
+        '“교육의 뿌리는 쓰지만 그 열매는 달다.” — 아리스토텔레스',
+        '“참여하게 하면 배운다.” — 벤자민 프랭클린',
+        '“위대한 교사는 학생에게 영감을 준다.” — 윌리엄 아서 워드',
+        '“교사는 영원에 영향을 미친다.” — 헨리 애덤스',
+        '“가르치기를 멈추지 않는 자만이 계속 가르칠 수 있다.” — 존 코튼 다나',
+        '“한 명의 교사와 한 권의 책이 세상을 바꾼다.” — 말랄라 유사프자이',
+        '“교육의 가장 높은 결과는 관용이다.” — 헬렌 켈러',
+        '“아이를 가르치기 전에 먼저 아이를 사랑하라.” — 장 자크 루소',
+        '“놀이는 어린 시절 배움의 가장 높은 형태다.” — 프리드리히 프뢰벨',
+        '“오늘 도움받아 한 일은 내일 혼자 할 수 있게 된다.” — 레프 비고츠키',
+        '“교육은 세상을 바꾸는 사람을 변화시킨다.” — 파울로 프레이리',
+        '“배우고 때때로 익히면 또한 기쁘지 아니한가.” — 공자',
+        '“가르침에는 차별이 없어야 한다.” — 공자',
+        '“천하의 영재를 얻어 가르치는 것이 큰 즐거움이다.” — 맹자',
         '“청출어람(靑出於藍), 제자가 스승보다 낫다.” — 순자',
-        '“스승의 은혜는 하늘 같아서 우러러볼수록 높아만 간다.” — 강소천',
-        '“교사는 학생의 내면에 잠든 가능성을 깨우는 사람이다.” — 마리아 몬테소리',
-        '“질문은 배움의 시작이다.” — 소크라테스',
-        '“스승은 문을 열어줄 뿐, 들어가는 것은 제자의 몫이다.” — 동양 격언'
+        '“백 년의 계획에는 사람을 기른다.” — 관자',
+        '“스승은 도를 전하고 의문을 풀어주는 사람이다.” — 한유'
       ];
+      let lastQuoteIdx = -1;
       function pickEduQuote() {
-        const key = 'smart_handbook_quote_seq';
-        let prev = -1;
-        try { prev = parseInt(localStorage.getItem(key), 10); } catch (e) {}
-        if (isNaN(prev)) {
-          try { prev = parseInt(sessionStorage.getItem(key), 10); } catch (e) {}
+        const key = 'smart_handbook_quote_bag_v1';
+        let bag = [];
+        try {
+          const raw = localStorage.getItem(key) || sessionStorage.getItem(key);
+          if (raw) bag = JSON.parse(raw);
+        } catch (e) {}
+        if (!Array.isArray(bag) || bag.length === 0) {
+          bag = EDU_QUOTES.map((_, i) => i);
+          for (let i = bag.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [bag[i], bag[j]] = [bag[j], bag[i]];
+          }
+          if (bag.length > 1 && bag[bag.length - 1] === lastQuoteIdx) {
+            [bag[0], bag[bag.length - 1]] = [bag[bag.length - 1], bag[0]];
+          }
         }
-        if (isNaN(prev) && typeof window.name === 'string' && window.name.startsWith('q:')) {
-          prev = parseInt(window.name.slice(2), 10);
+        let idx = bag.pop();
+        if (idx === lastQuoteIdx && EDU_QUOTES.length > 1) {
+          idx = (idx + 1) % EDU_QUOTES.length;
         }
-        const idx = isNaN(prev)
-          ? Math.floor(Math.random() * EDU_QUOTES.length)
-          : (prev + 1) % EDU_QUOTES.length;
-        try { localStorage.setItem(key, String(idx)); } catch (e) {}
-        try { sessionStorage.setItem(key, String(idx)); } catch (e) {}
-        try { window.name = 'q:' + idx; } catch (e) {}
+        lastQuoteIdx = idx;
+        try { localStorage.setItem(key, JSON.stringify(bag)); } catch (e) {}
+        try { sessionStorage.setItem(key, JSON.stringify(bag)); } catch (e) {}
         return EDU_QUOTES[idx];
       }
       let currentLoginQuote = '';
@@ -1404,7 +1475,7 @@
           <section class="card">
             <div class="card-header">
               <div class="card-title">${uiIco('pin', 16)}<span>오늘의 교무 할 일</span></div>
-              <span style="font-size:12px;color:var(--accent);font-weight:700;">${state.todos.filter(x => x.done).length}/${state.todos.length} 완료</span>
+              <span style="font-size:12px;color:var(--ink);font-weight:700;">${state.todos.filter(x => x.done).length}/${state.todos.length} 완료</span>
             </div>
             <div class="row" style="margin-bottom:10px;">
               <input id="dash-todo-inp" class="input" placeholder="오늘 할 일 입력 (예: 4교시 실험실 예약)" />
@@ -1421,21 +1492,6 @@
             `).join('')}
           </section>
 
-          <section class="card">
-            <div class="card-header">
-              <div class="card-title">${uiIco('calendar', 16)}<span>다가오는 학사일정</span></div>
-              <button type="button" class="btn btn-soft btn-sm" data-go="calendar">캘린더 보기</button>
-            </div>
-            ${upcomingCal.length === 0 ? '<div class="empty">예정된 일정이 없습니다.</div>' : upcomingCal.map(ev => `
-              <div class="list-item">
-                <div class="row">
-                  <span class="cal-tag cal-type-${esc(ev.type)}">${esc(ev.type)}</span>
-                  <strong>${esc(ev.title)}</strong>
-                </div>
-                <span style="font-size:12px;color:var(--muted);">${esc(ev.date)}</span>
-              </div>
-            `).join('')}
-          </section>
         `;
 
         container.querySelectorAll('[data-go]').forEach(el => {
@@ -1730,7 +1786,7 @@
           <section class="card">
             <div class="card-header">
               <div class="card-title">${uiIco('idcard', 16)}<span>${esc(cls.name)} 신상명세 (${filtered.length}명)</span></div>
-              <span style="font-size:11.5px;color:var(--accent);font-weight:700;">사진 칸 눌러 바로 등록</span>
+              <span style="font-size:11.5px;color:var(--ink);font-weight:700;">사진 칸 눌러 바로 등록</span>
             </div>
             ${filtered.length === 0 ? '<div class="empty">등록된 학생이 없습니다.</div>' : filtered.map(s => `
               <div class="roster-card">
@@ -1740,16 +1796,18 @@
                     <input type="file" class="roster-photo-inp" data-sid="${esc(s.id)}" accept="image/*" style="display:none;" />
                   </label>
                   <div class="roster-head-info">
-                    <div class="row" style="justify-content:space-between;align-items:flex-start;">
-                      <div>
-                        <div style="font-size:16px;font-weight:800;">${esc(s.name)}</div>
-                        <div style="font-size:12.5px;color:var(--accent);font-weight:700;">학번 ${esc(s.studentNo || (s.num + '번'))}</div>
-                      </div>
+                    <div style="display:flex;justify-content:flex-end;">
                       <button type="button" class="btn btn-outline btn-sm roster-edit-btn" data-sid="${esc(s.id)}">수정</button>
                     </div>
-                    <div class="roster-meta-row" style="margin-top:4px;">
-                      <span class="roster-meta-lbl">${uiIco('phone', 13)}<span>전화</span></span>
-                      <span class="roster-meta-val">${esc(s.phone || '미등록')}</span>
+                    <div style="display:flex;flex-direction:column;gap:4px;margin-top:auto;">
+                      <div style="padding-left:10px;">
+                        <div style="font-size:12.5px;font-weight:800;">${esc(s.name)}</div>
+                        <div style="font-size:12.5px;color:var(--ink);font-weight:700;">학번 ${esc(s.studentNo || (s.num + '번'))}</div>
+                      </div>
+                      <div class="roster-phone-row">
+                        <span class="roster-phone-lbl">Tel.</span>
+                        <span class="roster-phone-val">${esc(s.phone || '미등록')}</span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -1838,11 +1896,11 @@
                 <input id="att-date" type="date" class="input" style="width:auto;" value="${esc(state.selectedDate)}" />
               </div>
               <div class="stat-grid">
-                <div class="stat-box"><div class="stat-num" style="color:#15803d;">${counts.present}</div><div class="stat-lbl">출석</div></div>
-                <div class="stat-box"><div class="stat-num" style="color:#b45309;">${counts.late}</div><div class="stat-lbl">지각·결과</div></div>
-                <div class="stat-box"><div class="stat-num" style="color:#6d28d9;">${counts.early}</div><div class="stat-lbl">조퇴</div></div>
-                <div class="stat-box"><div class="stat-num" style="color:#b91c1c;">${counts.absent}</div><div class="stat-lbl">결석</div></div>
-                <div class="stat-box"><div class="stat-num" style="color:#1d4ed8;">${counts.excused}</div><div class="stat-lbl">인정·체험</div></div>
+                <div class="stat-box"><div class="stat-num" style="color:#111827;">${counts.present}</div><div class="stat-lbl">출석</div></div>
+                <div class="stat-box"><div class="stat-num" style="color:#374151;">${counts.late}</div><div class="stat-lbl">지각·결과</div></div>
+                <div class="stat-box"><div class="stat-num" style="color:#4b5563;">${counts.early}</div><div class="stat-lbl">조퇴</div></div>
+                <div class="stat-box"><div class="stat-num" style="color:#1f2937;">${counts.absent}</div><div class="stat-lbl">결석</div></div>
+                <div class="stat-box"><div class="stat-num" style="color:#6b7280;">${counts.excused}</div><div class="stat-lbl">인정·체험</div></div>
               </div>
               <div class="row-wrap" style="justify-content:space-between;">
                 <button type="button" class="btn btn-outline btn-sm" id="btn-all-present">전원 출석 처리</button>
@@ -1935,7 +1993,7 @@
           `;
         }
 
-        container.innerHTML = `${screenBannerHtml('attendance', modeHtml)}${bodyHtml}`;
+        container.innerHTML = `<div class="mono-screen">${screenBannerHtml('attendance', modeHtml)}${bodyHtml}</div>`;
 
         container.querySelectorAll('[data-amode]').forEach(b => {
           b.onclick = () => { state.attViewMode = b.dataset.amode; saveState(); render(); };
@@ -2039,12 +2097,12 @@
               <button type="button" class="seg-btn ${state.lessonViewMode === 'weekly' ? 'active' : ''}" data-lmode="weekly">주간 수업일지</button>
               <button type="button" class="seg-btn ${state.lessonViewMode === 'template' ? 'active' : ''}" data-lmode="template">기초 시간표</button>
             </div>
-            <button type="button" class="btn btn-soft btn-sm btn-inline" id="btn-lesson-pdf">${uiIco('printer', 14)}<span>PDF 인쇄</span></button>
+            <button type="button" class="btn btn-soft btn-sm btn-inline" id="btn-lesson-pdf">${uiIco('download', 14)}<span>파일저장</span></button>
           </div>
         `;
 
         const isWeekly = state.lessonViewMode === 'weekly';
-        container.innerHTML = `
+        container.innerHTML = `<div class="mono-screen">
           ${screenBannerHtml('lessons', modeHtml)}
           <section class="card">
             <div class="card-header">
@@ -2055,7 +2113,7 @@
                   <button type="button" class="btn btn-outline btn-sm btn-inline" id="wk-next" aria-label="다음 주">${uiIco('chevRight', 15)}</button>
                 </div>
               ` : `<div class="card-title">월~금 기초 시간표 설정</div>`}
-              <span style="font-size:11.5px;color:var(--accent);font-weight:700;">칸을 눌러 편집</span>
+              <span style="font-size:11.5px;color:var(--ink);font-weight:700;">칸을 눌러 편집</span>
             </div>
 
             <div class="tt-wrap">
@@ -2085,7 +2143,7 @@
                               <div class="tt-subj">${esc(cell.subj)}</div>
                               ${cell.cls ? `<div class="tt-cls">${esc(cell.cls)}${cell.role ? ' · ' + esc(cell.role) : ''}</div>` : ''}
                               ${cell.note ? `<div class="tt-note">${esc(cell.note)}</div>` : ''}
-                            ` : '<span style="color:#9eb8a8;">+</span>'}
+                            ` : '<span style="color:#9ca3af;">+</span>'}
                           </td>
                         `;
                       }).join('')}
@@ -2106,12 +2164,34 @@
               `).join('')}
             </div>
           </section>
-        `;
+        </div>`;
 
         container.querySelectorAll('[data-lmode]').forEach(b => {
           b.onclick = () => { state.lessonViewMode = b.dataset.lmode; saveState(); render(); };
         });
-        document.getElementById('btn-lesson-pdf').onclick = () => window.print();
+        document.getElementById('btn-lesson-pdf').onclick = () => {
+          const rows = isWeekly
+            ? [['기준주간', '날짜', '요일', '교시', '과목명', '학급/교실', '구분', '수업주제·진도메모']]
+            : [['요일', '교시', '과목명', '학급/교실', '구분', '수업주제·진도메모']];
+          for (let p = 1; p <= 7; p++) {
+            DAYS.forEach((d, di) => {
+              const bkey = `${d}-${p}`;
+              const dt = addDays(weekStart, di);
+              const lkey = `${dt}|${p}`;
+              const cell = isWeekly ? (state.lessonLogs[lkey] || state.timetable[bkey]) : state.timetable[bkey];
+              if (cell && cell.subj) {
+                if (isWeekly) {
+                  rows.push([weekStart, dt, d + '요일', p + '교시', cell.subj, cell.cls || '', cell.role || '담임', cell.note || '']);
+                } else {
+                  rows.push([d + '요일', p + '교시', cell.subj, cell.cls || '', cell.role || '담임', cell.note || '']);
+                }
+              }
+            });
+          }
+          const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+          downloadFile(isWeekly ? `수업일지_${weekStart}.csv` : `기초시간표_${todayStr()}.csv`, csv, 'text/csv;charset=utf-8;');
+          showToast(isWeekly ? '수업일지 파일이 저장되었습니다.' : '기초 시간표 파일이 저장되었습니다.');
+        };
         if (isWeekly) {
           document.getElementById('wk-prev').onclick = () => { state.lessonWeekStart = addDays(weekStart, -7); saveState(); render(); };
           document.getElementById('wk-next').onclick = () => { state.lessonWeekStart = addDays(weekStart, 7); saveState(); render(); };
@@ -2191,11 +2271,11 @@
             <section class="card">
               <div class="card-header">
                 <div class="card-title">과목 · 평가 영역</div>
-                <button type="button" class="btn btn-primary btn-sm" id="btn-add-domain">+ 영역 추가</button>
+                <button type="button" class="btn btn-mono btn-sm" id="btn-add-domain">+ 영역 추가</button>
               </div>
               <div class="row-wrap" style="margin-bottom:8px;">
                 ${domains.map(d => `
-                  <button type="button" class="att-chip ${activeDom && activeDom.id === d.id ? 'active-green' : ''}" data-dom="${esc(d.id)}">
+                  <button type="button" class="att-chip ${activeDom && activeDom.id === d.id ? 'active-clean' : ''}" data-dom="${esc(d.id)}">
                     ${esc(d.subject)} · ${esc(d.domain)}
                   </button>
                 `).join('')}
@@ -2217,7 +2297,7 @@
                         <strong>${s.num}번 ${esc(s.name)}</strong>
                         <div class="row" style="gap:4px;">
                           ${EVAL_GRADES.map(g => `
-                            <button type="button" class="att-chip ${ev.grade === g ? 'active-blue' : ''}" data-evg="${g}" data-sid="${esc(s.id)}">${g}</button>
+                            <button type="button" class="att-chip ${ev.grade === g ? 'active-mono' : ''}" data-evg="${g}" data-sid="${esc(s.id)}">${g}</button>
                           `).join('')}
                         </div>
                       </div>
@@ -2255,7 +2335,7 @@
           `;
         }
 
-        container.innerHTML = `${screenBannerHtml('evaluation', modeHtml)}${body}`;
+        container.innerHTML = `<div class="mono-screen">${screenBannerHtml('evaluation', modeHtml)}${body}</div>`;
 
         container.querySelectorAll('[data-emode]').forEach(b => {
           b.onclick = () => { state.evalViewMode = b.dataset.emode; saveState(); render(); };
@@ -2454,7 +2534,7 @@
           <section class="card">
             <div class="row-wrap" style="margin-bottom:8px;">
               ${classTasks.length === 0 ? '<span style="color:var(--muted);font-size:12.5px;">등록된 항목이 없습니다.</span>' : classTasks.map(t => `
-                <button type="button" class="att-chip ${activeTask && activeTask.id === t.id ? 'active-green' : ''}" data-tid="${esc(t.id)}">${esc(t.title)}</button>
+                <button type="button" class="att-chip ${activeTask && activeTask.id === t.id ? 'active-clean' : ''}" data-tid="${esc(t.id)}">${esc(t.title)}</button>
               `).join('')}
             </div>
             ${activeTask ? `
@@ -2465,7 +2545,7 @@
                 </div>
                 <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
                 <div class="row" style="justify-content:space-between;font-size:12px;">
-                  <span style="font-weight:700;color:var(--accent);">제출 ${subCount} / ${totalStu}명 (${pct}%)</span>
+                  <span style="font-weight:700;color:var(--ink);">제출 ${subCount} / ${totalStu}명 (${pct}%)</span>
                   <button type="button" class="btn btn-danger btn-sm" id="btn-del-task">항목 삭제</button>
                 </div>
               </div>
@@ -2486,7 +2566,7 @@
                 return `
                   <div class="list-item">
                     <div><strong>${s.num}번 ${esc(s.name)}</strong></div>
-                    <button type="button" class="btn btn-sm ${ok ? 'btn-accent' : 'btn-outline'} toggle-sub" data-sid="${esc(s.id)}">
+                    <button type="button" class="btn btn-sm ${ok ? 'btn-clean-active' : 'btn-outline'} toggle-sub" data-sid="${esc(s.id)}">
                       ${ok ? `<span class="btn-inline">${uiIco('checkSimple', 13)}<span>제출 완료</span></span>` : '미제출'}
                     </button>
                   </div>
@@ -2730,7 +2810,7 @@
                 <span class="splash-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22v-4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v4"/><path d="M18 10h4v12H2V10h4"/><path d="M18 5v17"/><path d="M6 5v17"/><path d="m2 10 10-7 10 7"/></svg><span>초·중·고 교무 지원 시스템</span></span>
               </div>
               <div class="splash-bottom">
-                <div class="splash-title">교무수첩 1.</div>
+                <div class="splash-title">교무수첩 I</div>
               </div>
             </div>
           ` : ''}
