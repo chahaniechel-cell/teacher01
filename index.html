@@ -90,9 +90,9 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(19, 44, 31, 0.78);
-      border: 1px solid rgba(253, 230, 138, 0.5);
-      color: #fef08a;
+      background: rgba(19, 44, 31, 0.42);
+      border: 1px solid rgba(229, 231, 235, 0.35);
+      color: #e5e7eb;
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 12px;
@@ -164,32 +164,32 @@
     }
     .cute-finger-bubble {
       position: absolute;
-      left: 41%;
-      right: auto;
+      left: auto;
+      right: 4px;
       bottom: calc(100% - 10px);
       width: max-content;
-      max-width: min(195px, 54vw);
+      max-width: min(295px, 84vw);
       background: #ffffff;
       color: #111827;
       font-family: "Nanum Pen Script", "Dongle", "Jua", "Apple SD Gothic Neo", "Noto Sans KR", cursive, sans-serif;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 7px 12px;
+      padding: 6px 12px;
       border-radius: 14px;
       border: 1.5px solid #cbd5cf;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.10);
       white-space: normal;
       word-break: keep-all;
-      line-height: 1.35;
+      line-height: 1.3;
       text-align: center;
-      transform: translateX(-50%);
+      transform: none;
       z-index: 3;
     }
     .cute-finger-bubble::after {
       content: '';
       position: absolute;
-      left: 50%;
-      margin-left: -5px;
+      left: auto;
+      right: 106px;
       bottom: -6px;
       width: 10px;
       height: 10px;
@@ -2789,7 +2789,7 @@
               <input id="login-name" class="input" style="margin:4px 0 9px;" placeholder="예: 김하윤 선생님" value="${esc(t.name)}" />
               <label style="font-size:12px;font-weight:700;color:var(--muted);">간편 비밀번호</label>
               <input id="login-pin" type="password" class="input" style="margin:4px 0 14px;" placeholder="비밀번호 또는 숫자 4자리 입력" value="1234" />
-              <button type="button" class="btn btn-primary" id="btn-do-login" style="width:100%;padding:12px;font-size:15px;">
+              <button type="button" class="btn" id="btn-do-login" style="width:100%;padding:12px;font-size:15px;background:#e5e7eb;color:#111827;border:1px solid #d1d5db;">
                 교무수첩 열기
               </button>
             </div>
