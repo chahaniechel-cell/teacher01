@@ -1143,6 +1143,348 @@
       line-height: 1.38;
       word-break: keep-all;
     }
+
+    /* === Typography, Compact Scale & Clean Layout (Original Colors Preserved) === */
+    html, body {
+      font-family: "Pretendard", "SUIT", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif !important;
+      font-size: 12.5px !important;
+      line-height: 1.45 !important;
+      letter-spacing: -0.02em;
+    }
+    button, input, select, textarea {
+      font-family: inherit !important;
+      font-size: 12.5px !important;
+    }
+    .brand-title { font-size: 14.5px !important; font-weight: 700 !important; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 11px !important; }
+    .dday-pill { font-size: 11px !important; padding: 4px 9px !important; }
+    .bottom-nav-item, .hamburger-btn { font-size: 10.5px !important; }
+    .drawer-title { font-size: 13.5px !important; }
+    .drawer-section-lbl { font-size: 10.5px !important; letter-spacing: 0.02em; }
+    .drawer-item { font-size: 12.5px !important; padding: 8px 10px !important; border-radius: 9px !important; }
+    .drawer-foot { font-size: 11px !important; }
+    .card, .panel, .section-card, .banner, .stat-card, .hero-card {
+      border-radius: 12px !important;
+    }
+    .card-title, .section-title, h1, h2, h3 {
+      font-size: 13.5px !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.02em;
+    }
+    .input, .select, .textarea, input[type="text"], input[type="date"], input[type="number"], input[type="password"], input[type="email"], select, textarea {
+      font-size: 12px !important;
+      border-radius: 8px !important;
+    }
+    .btn { font-size: 12px !important; font-weight: 600 !important; border-radius: 8px !important; padding: 6px 11px !important; }
+    .btn-sm { font-size: 11px !important; padding: 4px 9px !important; }
+    .chip, .pill, .badge { font-size: 11px !important; }
+    table th, table td { font-size: 11.5px !important; }
+    .screen-banner-sub, .muted, .text-muted { font-size: 11.5px !important; }
+    .bnav-ico svg, .ico svg, .topbar-ico svg { stroke-width: 1.75 !important; }
+
+    /* Semester Checklist Screen (Original Light Palette + Clean Modern Layout) */
+    .sm-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .sm-seg {
+      display: inline-flex; background: var(--surface-solid); border: 1px solid var(--border-strong);
+      border-radius: 999px; padding: 2px; gap: 2px;
+    }
+    .sm-seg button {
+      border: 0; background: transparent; color: var(--muted);
+      font-size: 11.5px; font-weight: 600; padding: 4px 12px;
+      border-radius: 999px; cursor: pointer;
+    }
+    .sm-seg button.active {
+      background: var(--accent); color: #ffffff; font-weight: 700;
+    }
+    .sm-prog-wrap {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 11.5px; color: var(--muted); margin-bottom: 12px;
+    }
+    .sm-prog-bar {
+      flex: 1; height: 5px; background: var(--border); border-radius: 999px; overflow: hidden;
+    }
+    .sm-prog-fill {
+      height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease;
+    }
+    .sm-group {
+      background: var(--surface-solid); border: 1px solid var(--border);
+      border-radius: 12px; margin-bottom: 10px; overflow: hidden;
+    }
+    .sm-group-hd {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 13px; background: transparent; border: 0; color: var(--ink);
+      font-size: 12.5px; font-weight: 700; cursor: pointer; text-align: left;
+    }
+    .sm-group-meta {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; color: var(--muted); font-weight: 600;
+    }
+    .sm-chev { transition: transform 0.2s ease; display: inline-flex; }
+    .sm-group.collapsed .sm-chev { transform: rotate(-90deg); }
+    .sm-group.collapsed .sm-list { display: none; }
+    .sm-list { border-top: 1px solid var(--border); }
+    .sm-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 13px; border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .sm-item:last-child { border-bottom: 0; }
+    .sm-box {
+      width: 15px; height: 15px; min-width: 15px; border-radius: 4px;
+      border: 1.5px solid var(--border-strong); display: inline-flex;
+      align-items: center; justify-content: center; background: transparent;
+      color: #ffffff; transition: all 0.15s ease;
+    }
+    .sm-item.done .sm-box {
+      background: var(--accent); border-color: var(--accent);
+    }
+    .sm-txt { font-size: 12px; color: var(--ink); flex: 1; }
+    .sm-item.done .sm-txt { color: var(--muted); text-decoration: line-through; }
+    .sm-del {
+      border: 0; background: transparent; color: var(--muted); font-size: 11px;
+      cursor: pointer; padding: 2px 6px; border-radius: 5px;
+    }
+    .sm-del:hover { color: var(--red-ink); background: var(--red-soft); }
+    .sm-add-row { display: flex; gap: 6px; margin-bottom: 10px; }
+    .sm-filter-row {
+      display: flex; gap: 6px; margin-bottom: 10px; align-items: center; justify-content: space-between;
+    }
+    .sm-filters { display: inline-flex; gap: 5px; }
+    .sm-filters button {
+      border: 1px solid var(--border); background: var(--surface-solid);
+      color: var(--muted); font-size: 11px; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .sm-filters button.active {
+      background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 700;
+    }
+
+
+    /* === Home Smaller Size & Non-Bold Light Weight Refinement === */
+    .brand-title, #topbar-title {
+      font-size: 13.5px !important;
+      font-weight: 500 !important;
+    }
+    .brand-sub { font-size: 10.5px !important; font-weight: 400 !important; }
+    .dday-pill { font-size: 10.5px !important; font-weight: 400 !important; }
+    #main-view {
+      font-size: 11.5px !important;
+      font-weight: 400 !important;
+    }
+    #main-view h1, #main-view h2, #main-view h3,
+    #main-view .card-title, #main-view .section-title,
+    #main-view .screen-heading, #main-view .card-hd,
+    #main-view strong, #main-view b {
+      font-weight: 500 !important;
+      font-size: 12.5px !important;
+    }
+    #main-view .kpi-num {
+      font-size: 14.5px !important;
+      font-weight: 500 !important;
+    }
+    #main-view .kpi-lbl {
+      font-size: 10px !important;
+      font-weight: 400 !important;
+    }
+    #main-view .btn, #main-view .chip, #main-view .pill, #main-view .badge,
+    #main-view button, #main-view span, #main-view div, #main-view p, #main-view td, #main-view th,
+    #main-view label, #main-view input, #main-view select, #main-view textarea {
+      font-weight: 400 !important;
+    }
+    #main-view .btn, #main-view .card-hd { font-size: 11.5px !important; }
+    #main-view .btn-sm { font-size: 10.5px !important; }
+    #main-view .sm-seg button.active, #main-view .sm-filters button.active { font-weight: 500 !important; }
+    .drawer-item, .drawer-label, .drawer-title { font-weight: 400 !important; }
+    .drawer-item.active .drawer-label { font-weight: 500 !important; }
+    #btn-do-login {
+      background: #e6e8f5 !important;
+      color: #111827 !important;
+      border: 1px solid #cfd4eb !important;
+      font-size: 13px !important;
+      font-weight: 500 !important;
+    }
+
+
+    /* === Menu Detail Polish (Light Theme Preserved) === */
+    .th-setup-strip {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .th-setup-bar {
+      flex: 1;
+      height: 6px;
+      background: #f3f4f6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .th-setup-fill {
+      height: 100%;
+      background: #cfd4eb;
+      border-radius: 999px;
+      transition: width .2s ease;
+    }
+    .th-collapse-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      padding: 2px 0;
+      user-select: none;
+    }
+    .th-collapse-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .th-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .th-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .th-fld-lbl {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .th-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .th-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #f8f9fc;
+      border: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--ink);
+    }
+    .th-chip-x {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 12px;
+      line-height: 1;
+    }
+    .th-chip-x:hover { color: var(--ink); }
+    .th-empty-cta {
+      border: 1px dashed #d1d5db;
+      background: #fafbfe;
+      border-radius: 12px;
+      padding: 22px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .th-empty-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #e6e8f5;
+      color: #374151;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .th-empty-msg {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .th-cta-btn {
+      margin-top: 2px;
+      background: #e6e8f5 !important;
+      color: #111827 !important;
+      border: 1px solid #cfd4eb !important;
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-size: 11px !important;
+      font-weight: 500 !important;
+      cursor: pointer;
+    }
+    .th-hint-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fafbfe;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .th-set-group {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .th-set-hd {
+      padding: 9px 13px;
+      font-size: 11px;
+      color: var(--muted);
+      background: #fafbfe;
+      border-bottom: 1px solid var(--border);
+    }
+    .th-set-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 12px;
+      color: var(--ink);
+    }
+    .th-set-row:last-child { border-bottom: none; }
+    .th-seg {
+      display: inline-flex;
+      background: #f3f4f6;
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .th-seg button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .th-seg button.active {
+      background: #e6e8f5;
+      color: #111827;
+      font-weight: 500 !important;
+    }
+
 </style>
 </head>
 <body>
@@ -1319,7 +1661,7 @@
       const ATT_QUICK = ['출석', '질병결석', '질병지각', '질병조퇴', '출석인정'];
 
       const CATEGORIES = [
-        { id: 'dashboard', group: '홈 · 일정', ico: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>', label: '홈', desc: '오늘의 시간표·출결·할 일 요약' },
+        { id: 'dashboard', group: '홈 · 일정', ico: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.8V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.8"/></svg>', label: '홈', desc: '오늘의 시간표·출결·할 일 요약' },
         { id: 'calendar', group: '홈 · 일정', ico: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>', label: '학사일정', desc: '학사일정·공휴일·방학·개인 일정 관리' },
         { id: 'roster', group: '학급 · 출결', ico: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>', label: '학급구성', desc: '학생 명렬표·증명사진·학번·연락처' },
         { id: 'attendance', group: '학급 · 출결', ico: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>', label: '출결관리', desc: '16종 출결 상태·월간 그리드·서류 체크' },
@@ -1328,7 +1670,9 @@
         { id: 'records', group: '기록 · 제출', ico: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>', label: '누가기록', desc: '학생별 관찰 메모·생기부 참고 기록' },
         { id: 'tasks', group: '기록 · 제출', ico: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>', label: '제출현황', desc: '과제·수행평가·동의서 제출 여부' },
         { id: 'worklog', group: '업무 · 백업', ico: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>', label: '업무일지', desc: '카테고리별 업무 기록 및 학기말 정리' },
-        { id: 'backup', group: '업무 · 백업', ico: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>', label: '백업관리', desc: 'CSV/JSON 내보내기 및 복원' }
+        { id: 'semester', group: '업무 · 백업', ico: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>', label: '마감 점검', desc: '학기별 주요 행정·기록 체크리스트' },
+        { id: 'ai', group: '업무 · 백업', ico: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 3v4M21 5h-4M5 17v4M7 19H3"/></svg>', label: 'AI 도우미', desc: '비용 0원 · 기기 내부 전용 초안·브리핑' },
+        { id: 'backup', group: '업무 · 백업', ico: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>', label: '설정 · 백업', desc: '교사 모드, 학년도 환경, 데이터 백업' }
       ];
 
       const UI_ICONS = {
@@ -1518,6 +1862,8 @@
       }
 
       let state = loadState();
+      let authMode = 'login';
+      if (state && state.autoLoggedIn) authStep = 'main';
 
       function saveState() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
@@ -2172,14 +2518,115 @@
 
       function renderRosterScreen(container) {
         const cls = getActiveClass();
+        if (!state.schoolConfig) {
+          state.schoolConfig = {
+            year: '2026',
+            grade: '2',
+            room: '3',
+            maxPeriod: '6',
+            sem1Start: '2026-03-02',
+            sem1End: '2026-07-24',
+            sem2Start: '2026-08-24',
+            sem2End: '2027-02-12',
+            configOpen: false
+          };
+        }
+        if (!Array.isArray(state.customSubjects)) state.customSubjects = [];
+
+        const cfg = state.schoolConfig;
         const q = (state.rosterSearch || '').trim().toLowerCase();
         const filtered = cls.students.filter(s => {
           if (!q) return true;
           return `${s.name} ${s.studentNo || ''} ${s.address || ''} ${s.phone || ''} ${s.bio || ''}`.toLowerCase().includes(q);
         });
 
+        const hasBasicCfg = !!(cfg.grade && cfg.room);
+        const hasStudents = cls.students.length > 0;
+        const hasSubjectsOrTt = state.customSubjects.length > 0 || Object.keys(state.timetable || {}).length > 0;
+        const setupDone = (hasBasicCfg ? 1 : 0) + (hasStudents ? 1 : 0) + (hasSubjectsOrTt ? 1 : 0);
+        const setupPct = Math.round((setupDone / 3) * 100);
+
         container.innerHTML = `
           ${screenBannerHtml('roster', `<button type="button" class="btn btn-soft btn-sm" id="btn-roster-add-cls">+ 학급 추가</button>`)}
+
+          <div class="th-setup-strip">
+            <span style="font-size:11px;color:var(--ink);white-space:nowrap;">학급 설정</span>
+            <div class="th-setup-bar"><div class="th-setup-fill" style="width:${setupPct}%;"></div></div>
+            <span style="font-size:11px;color:var(--muted);white-space:nowrap;">${setupDone}/3</span>
+          </div>
+
+          <section class="card">
+            <div class="th-collapse-hd" id="roster-cfg-toggle">
+              <div class="card-title">${uiIco('calendar', 15)}<span>학기 · 학급 기본 설정</span></div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="font-size:11px;color:var(--muted);">${esc(cfg.year)}학년도 · ${esc(cfg.grade || '-')}학년 ${esc(cfg.room || '-')}반 · ${esc(cfg.maxPeriod || '6')}교시</span>
+                <span style="font-size:11px;color:var(--muted);">${cfg.configOpen ? '▲' : '▼'}</span>
+              </div>
+            </div>
+            ${cfg.configOpen ? `
+              <div class="th-collapse-body">
+                <div class="th-grid-3" style="margin-bottom:8px;">
+                  <div>
+                    <label class="th-fld-lbl">학년</label>
+                    <select id="cfg-grade" class="select">
+                      ${['1','2','3','4','5','6'].map(g => `<option value="${g}" ${String(cfg.grade)===g?'selected':''}>${g}학년</option>`).join('')}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="th-fld-lbl">반</label>
+                    <input id="cfg-room" class="input" placeholder="예: 3" value="${esc(cfg.room || '')}" />
+                  </div>
+                  <div>
+                    <label class="th-fld-lbl">최대 교시</label>
+                    <select id="cfg-maxp" class="select">
+                      ${['5','6','7','8'].map(p => `<option value="${p}" ${String(cfg.maxPeriod)===p?'selected':''}>${p}교시</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+                <div class="th-grid-2" style="margin-bottom:10px;">
+                  <div>
+                    <label class="th-fld-lbl">1학기 기간</label>
+                    <div style="display:flex;gap:4px;align-items:center;">
+                      <input id="cfg-s1-s" type="date" class="input" value="${esc(cfg.sem1Start || '')}" style="padding:5px 6px;font-size:10.5px;" />
+                      <span style="font-size:10px;color:var(--muted);">~</span>
+                      <input id="cfg-s1-e" type="date" class="input" value="${esc(cfg.sem1End || '')}" style="padding:5px 6px;font-size:10.5px;" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="th-fld-lbl">2학기 기간</label>
+                    <div style="display:flex;gap:4px;align-items:center;">
+                      <input id="cfg-s2-s" type="date" class="input" value="${esc(cfg.sem2Start || '')}" style="padding:5px 6px;font-size:10.5px;" />
+                      <span style="font-size:10px;color:var(--muted);">~</span>
+                      <input id="cfg-s2-e" type="date" class="input" value="${esc(cfg.sem2End || '')}" style="padding:5px 6px;font-size:10.5px;" />
+                    </div>
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:flex-end;">
+                  <button type="button" class="th-cta-btn" id="btn-cfg-save">설정 저장</button>
+                </div>
+              </div>
+            ` : ''}
+          </section>
+
+          <section class="card">
+            <div class="card-header" style="margin-bottom:8px;">
+              <div class="card-title">${uiIco('file', 15)}<span>과목 관리</span></div>
+              <span style="font-size:11px;color:var(--muted);">${state.customSubjects.length}/20</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <input id="inp-custom-subj" class="input" maxlength="12" placeholder="추가할 과목 이름 (최대 12자)" style="flex:1;" />
+              <button type="button" class="btn btn-soft btn-sm" id="btn-add-subj" style="white-space:nowrap;">+ 추가</button>
+            </div>
+            ${state.customSubjects.length === 0
+              ? `<div style="font-size:11px;color:var(--muted);margin-top:8px;">아직 직접 추가한 과목이 없습니다.</div>`
+              : `<div class="th-chip-row">
+                  ${state.customSubjects.map((sb, idx) => `
+                    <span class="th-chip">${esc(sb)}<button type="button" class="th-chip-x" data-sidx="${idx}" aria-label="삭제">×</button></span>
+                  `).join('')}
+                </div>`
+            }
+          </section>
+
           <section class="card">
             <div class="row-wrap" style="margin-bottom:10px;">
               <select id="roster-class-sel" class="select" style="flex:1;min-width:150px;">
@@ -2193,9 +2640,15 @@
           <section class="card">
             <div class="card-header">
               <div class="card-title">${uiIco('idcard', 16)}<span>${esc(cls.name)} 신상명세 (${filtered.length}명)</span></div>
-              <span style="font-size:11.5px;color:var(--ink);font-weight:700;">사진 칸 눌러 바로 등록</span>
+              <span style="font-size:11px;color:var(--muted);">사진 칸을 눌러 등록</span>
             </div>
-            ${filtered.length === 0 ? '<div class="empty">등록된 학생이 없습니다.</div>' : filtered.map(s => `
+            ${filtered.length === 0 ? `
+              <div class="th-empty-cta">
+                <div class="th-empty-ico">${uiIco('users', 16)}</div>
+                <div class="th-empty-msg">${q ? '검색 조건에 맞는 학생이 없습니다.' : '등록된 학생이 없습니다. 첫 학생을 등록하면 출결·누가기록을 바로 사용할 수 있습니다.'}</div>
+                ${q ? '' : `<button type="button" class="th-cta-btn" id="btn-empty-add-stu">+ 첫 학생 등록</button>`}
+              </div>
+            ` : filtered.map(s => `
               <div class="roster-card">
                 <div class="roster-top">
                   <label class="id-photo-box" title="증명사진 등록/변경">
@@ -2208,8 +2661,8 @@
                     </div>
                     <div style="display:flex;flex-direction:column;gap:4px;margin-top:auto;">
                       <div style="padding-left:10px;">
-                        <div style="font-size:12.5px;font-weight:800;">${esc(s.name)}</div>
-                        <div style="font-size:12.5px;color:var(--ink);font-weight:700;">학번 ${esc(s.studentNo || (s.num + '번'))}</div>
+                        <div style="font-size:12.5px;">${esc(s.name)}</div>
+                        <div style="font-size:11.5px;color:var(--muted);">학번 ${esc(s.studentNo || (s.num + '번'))}</div>
                       </div>
                       <div class="roster-phone-row">
                         <span class="roster-phone-lbl">Tel.</span>
@@ -2230,6 +2683,48 @@
             `).join('')}
           </section>
         `;
+
+        document.getElementById('roster-cfg-toggle').onclick = () => {
+          cfg.configOpen = !cfg.configOpen;
+          saveState();
+          render();
+        };
+        const btnCfgSave = document.getElementById('btn-cfg-save');
+        if (btnCfgSave) {
+          btnCfgSave.onclick = () => {
+            cfg.grade = document.getElementById('cfg-grade').value;
+            cfg.room = document.getElementById('cfg-room').value.trim();
+            cfg.maxPeriod = document.getElementById('cfg-maxp').value;
+            cfg.sem1Start = document.getElementById('cfg-s1-s').value;
+            cfg.sem1End = document.getElementById('cfg-s1-e').value;
+            cfg.sem2Start = document.getElementById('cfg-s2-s').value;
+            cfg.sem2End = document.getElementById('cfg-s2-e').value;
+            cfg.configOpen = false;
+            saveState();
+            render();
+            showToast('학기·학급 설정이 저장되었습니다.');
+          };
+        }
+        document.getElementById('btn-add-subj').onclick = () => {
+          const inp = document.getElementById('inp-custom-subj');
+          const val = inp.value.trim();
+          if (!val) return showToast('과목 이름을 입력해 주세요.');
+          if (state.customSubjects.length >= 20) return showToast('과목은 최대 20개까지 추가할 수 있습니다.');
+          if (state.customSubjects.includes(val)) return showToast('이미 등록된 과목입니다.');
+          state.customSubjects.push(val);
+          saveState();
+          render();
+        };
+        container.querySelectorAll('.th-chip-x').forEach(btn => {
+          btn.onclick = () => {
+            const idx = Number(btn.dataset.sidx);
+            state.customSubjects.splice(idx, 1);
+            saveState();
+            render();
+          };
+        });
+        const btnEmptyStu = document.getElementById('btn-empty-add-stu');
+        if (btnEmptyStu) btnEmptyStu.onclick = () => openStudentProfileModal(cls, null);
 
         document.getElementById('roster-class-sel').onchange = (e) => { state.selectedClassId = e.target.value; saveState(); render(); };
         document.getElementById('roster-search').oninput = (e) => { state.rosterSearch = e.target.value; render(); };
@@ -2320,7 +2815,7 @@
                 <div class="card-title">${uiIco('users', 16)}<span>${esc(cls.name)} 출결 (${cls.students.length}명)</span></div>
                 <span style="font-size:11.5px;color:var(--muted);">16종 세부 상태 선택 가능</span>
               </div>
-              ${cls.students.length === 0 ? '<div class="empty">학생을 추가해 주세요.</div>' : cls.students.map(s => {
+              ${cls.students.length === 0 ? `<div class="th-empty-cta"><div class="th-empty-ico">${uiIco('users', 16)}</div><div class="th-empty-msg">등록된 학생이 아직 없습니다. 학급구성에서 학생을 등록하면 출결 체크를 시작할 수 있습니다.</div><button type="button" class="th-cta-btn" id="btn-att-go-roster">학급구성으로 이동</button></div>` : cls.students.map(s => {
                 const raw = dayMap[s.id] || { status: '출석', note: '', doc: false };
                 const st = normalizeAttStatus(raw.status);
                 const meta = ATT_16.find(x => x.id === st) || ATT_16[0];
@@ -2484,6 +2979,8 @@
             };
           };
         });
+              const btnAttGoRoster = document.getElementById('btn-att-go-roster');
+        if (btnAttGoRoster) btnAttGoRoster.onclick = () => { state.activeTab = 'roster'; saveState(); render(); };
       }
 
       /* 5. 수업일지 · 시간표 (주간 그리드 + 시간표 자동 등록 + 시수 + PDF 인쇄) */
@@ -2523,6 +3020,7 @@
               <span style="font-size:11.5px;color:var(--ink);font-weight:700;">칸을 눌러 편집</span>
             </div>
 
+            ${Object.keys(hourMap).length === 0 ? `<div class="th-hint-bar"><span>기초 시간표를 설정하면 주간 수업일지에 자동으로 반영됩니다.</span><button type="button" class="th-cta-btn" id="btn-tt-go-roster" style="margin-top:0;padding:4px 9px;">과목 관리</button></div>` : ''}
             <div class="tt-wrap">
               <table class="tt-table">
                 <thead>
@@ -2656,6 +3154,8 @@
             };
           };
         });
+              const btnTtGoRoster = document.getElementById('btn-tt-go-roster');
+        if (btnTtGoRoster) btnTtGoRoster.onclick = () => { state.activeTab = 'roster'; saveState(); render(); };
       }
 
       /* 6. 학생 평가 (과목·영역별 평가 + 학생별 종합 + 학기말 일괄 복사) */
@@ -3108,13 +3608,682 @@
         URL.revokeObjectURL(url);
       }
 
+
+      /* 학기 마감 점검 (자체 구성 체크리스트 · 로컬 저장 전용) */
+      const SEMESTER_DEFAULT_GROUPS = [
+        {
+          id: 'sched', title: '시간표 · 시수 확인',
+          items: [
+            { id: 'sc1', text: '교과별 기준 시수와 실제 운영 시수 차이 점검' },
+            { id: 'sc2', text: '전담·협력 수업 변동 내역 반영 여부 확인' }
+          ]
+        },
+        {
+          id: 'student', title: '학적 · 인적 정보',
+          items: [
+            { id: 'st1', text: '신입·졸업 학년 사진 최신본 등록 확인' },
+            { id: 'st2', text: '전입·전출 날짜 누락 및 공백 구간 점검' },
+            { id: 'st3', text: '주소·연락처 변경 건 누가 반영 확인' },
+            { id: 'st4', text: '학급 임원·담임 변동 사항 최종 점검' }
+          ]
+        },
+        {
+          id: 'att', title: '출결 마감',
+          items: [
+            { id: 'at1', text: '월별 수업일수 및 출석일수 합계 대조' },
+            { id: 'at2', text: '미제출 결석·조퇴 증빙 서류 정리' },
+            { id: 'at3', text: '출석인정 사유·교외체험학습 기한 확인' },
+            { id: 'at4', text: '개근 대상 학생 명단 최종 확인' }
+          ]
+        },
+        {
+          id: 'activity', title: '창체 · 생활 기록',
+          items: [
+            { id: 'ac1', text: '자율·동아리·진로 활동 특기사항 초안 점검' },
+            { id: 'ac2', text: '봉사활동 실적 및 날짜 중복 여부 확인' },
+            { id: 'ac3', text: '관찰 누가 기록 분량 및 문체 통일 확인' }
+          ]
+        },
+        {
+          id: 'eval', title: '교과 평가 · 평어',
+          items: [
+            { id: 'ev1', text: '영역별 평가 결과 입력 누락 여부 확인' },
+            { id: 'ev2', text: '과목별 발달 상황 및 종합 의견 검토' }
+          ]
+        },
+        {
+          id: 'finish', title: '최종 반영 · 통지표',
+          items: [
+            { id: 'fi1', text: '생활기록부 반영 후 맞춤법·띄어쓰기 검수' },
+            { id: 'fi2', text: '통지표 표지·문구 확인 및 PDF 백업 저장' }
+          ]
+        }
+      ];
+
+      function ensureSemesterState() {
+        if (!state.semesterPlan) {
+          state.semesterPlan = { sem: '1', filter: 'all', done: { '1': {}, '2': {} }, custom: { '1': [], '2': [] }, collapsed: {} };
+        }
+        if (!state.semesterPlan.done['1']) state.semesterPlan.done['1'] = {};
+        if (!state.semesterPlan.done['2']) state.semesterPlan.done['2'] = {};
+        if (!state.semesterPlan.custom['1']) state.semesterPlan.custom['1'] = [];
+        if (!state.semesterPlan.custom['2']) state.semesterPlan.custom['2'] = [];
+        if (!state.semesterPlan.collapsed) state.semesterPlan.collapsed = {};
+        return state.semesterPlan;
+      }
+
+      function renderSemesterScreen(container) {
+        const sp = ensureSemesterState();
+        const sem = sp.sem || '1';
+        const doneMap = sp.done[sem];
+        const filter = sp.filter || 'all';
+        const customs = sp.custom[sem];
+
+        const baseItems = SEMESTER_DEFAULT_GROUPS.flatMap(g => g.items);
+        const totalBase = baseItems.length;
+        const doneBase = baseItems.filter(it => !!doneMap[it.id]).length;
+        const pct = totalBase ? Math.round((doneBase / totalBase) * 100) : 0;
+
+        const filteredCustom = customs.filter(it => {
+          if (filter === 'todo') return !doneMap[it.id];
+          if (filter === 'done') return !!doneMap[it.id];
+          return true;
+        });
+
+        container.innerHTML = `
+          <div style="padding:2px 0 18px;">
+            <div class="sm-head">
+              <div>
+                <h2 style="margin:0;font-size:15px;">마감 점검</h2>
+                <div class="muted" style="margin-top:2px;">학기별 행정·기록 체크리스트 (기기 내 자동 저장)</div>
+              </div>
+              <div class="sm-seg" role="tablist">
+                <button type="button" data-sem="1" class="${sem === '1' ? 'active' : ''}">1학기</button>
+                <button type="button" data-sem="2" class="${sem === '2' ? 'active' : ''}">2학기</button>
+              </div>
+            </div>
+
+            <div class="sm-prog-wrap">
+              <span>기본 점검 <strong style="color:var(--ink);">${doneBase} / ${totalBase}</strong></span>
+              <div class="sm-prog-bar"><div class="sm-prog-fill" style="width:${pct}%;"></div></div>
+              <span>${pct}%</span>
+            </div>
+
+            ${SEMESTER_DEFAULT_GROUPS.map(g => {
+              const gDone = g.items.filter(it => !!doneMap[it.id]).length;
+              const isCol = !!sp.collapsed[g.id];
+              return `
+                <div class="sm-group ${isCol ? 'collapsed' : ''}" data-gid="${g.id}">
+                  <button type="button" class="sm-group-hd" data-toggle-group="${g.id}">
+                    <span>${esc(g.title)}</span>
+                    <span class="sm-group-meta">
+                      <span>${gDone} / ${g.items.length}</span>
+                      <span class="sm-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+                    </span>
+                  </button>
+                  <div class="sm-list">
+                    ${g.items.map(it => {
+                      const d = !!doneMap[it.id];
+                      return `
+                        <div class="sm-item ${d ? 'done' : ''}" data-check="${it.id}">
+                          <span class="sm-box">${d ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}</span>
+                          <span class="sm-txt">${esc(it.text)}</span>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+
+            <div class="card" style="padding:12px 13px;margin-top:14px;">
+              <div class="sm-filter-row">
+                <strong style="font-size:12.5px;">내 점검 항목</strong>
+                <div class="sm-filters">
+                  <button type="button" data-smf="all" class="${filter === 'all' ? 'active' : ''}">전체</button>
+                  <button type="button" data-smf="todo" class="${filter === 'todo' ? 'active' : ''}">미완료</button>
+                  <button type="button" data-smf="done" class="${filter === 'done' ? 'active' : ''}">완료</button>
+                </div>
+              </div>
+              <div class="sm-add-row">
+                <input type="text" id="sm-new-txt" class="input" placeholder="추가할 업무를 입력하세요" style="flex:1;padding:7px 10px;" />
+                <button type="button" class="btn btn-primary" id="sm-add-btn">+ 추가</button>
+              </div>
+              ${filteredCustom.length === 0 ? `<div class="muted" style="text-align:center;padding:12px 0;">표시할 항목이 없습니다.</div>` : `
+                <div style="border:1px solid var(--border);border-radius:9px;overflow:hidden;">
+                  ${filteredCustom.map(it => {
+                    const d = !!doneMap[it.id];
+                    return `
+                      <div class="sm-item ${d ? 'done' : ''}" data-check="${it.id}">
+                        <span class="sm-box">${d ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}</span>
+                        <span class="sm-txt">${esc(it.text)}</span>
+                        <button type="button" class="sm-del" data-del-custom="${it.id}">삭제</button>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+
+        container.querySelectorAll('[data-sem]').forEach(btn => {
+          btn.onclick = () => { sp.sem = btn.dataset.sem; saveState(); renderSemesterScreen(container); };
+        });
+        container.querySelectorAll('[data-toggle-group]').forEach(btn => {
+          btn.onclick = () => {
+            const gid = btn.dataset.toggleGroup;
+            sp.collapsed[gid] = !sp.collapsed[gid];
+            saveState(); renderSemesterScreen(container);
+          };
+        });
+        container.querySelectorAll('[data-check]').forEach(row => {
+          row.onclick = (e) => {
+            if (e.target.closest('[data-del-custom]')) return;
+            const id = row.dataset.check;
+            sp.done[sem][id] = !sp.done[sem][id];
+            saveState(); renderSemesterScreen(container);
+          };
+        });
+        container.querySelectorAll('[data-smf]').forEach(btn => {
+          btn.onclick = () => { sp.filter = btn.dataset.smf; saveState(); renderSemesterScreen(container); };
+        });
+        container.querySelectorAll('[data-del-custom]').forEach(btn => {
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            const id = btn.dataset.delCustom;
+            sp.custom[sem] = sp.custom[sem].filter(x => x.id !== id);
+            delete sp.done[sem][id];
+            saveState(); renderSemesterScreen(container);
+          };
+        });
+        const addBtn = container.querySelector('#sm-add-btn');
+        const inp = container.querySelector('#sm-new-txt');
+        const addItem = () => {
+          const val = (inp.value || '').trim();
+          if (!val) return;
+          sp.custom[sem].unshift({ id: 'cu_' + Date.now(), text: val });
+          saveState(); renderSemesterScreen(container);
+        };
+        if (addBtn) addBtn.onclick = addItem;
+        if (inp) inp.onkeydown = (e) => { if (e.key === 'Enter') addItem(); };
+      }
+
+      function renderLocalAiScreen(container) {
+        if (!state.aiUi) {
+          state.aiUi = {
+            tab: 'brief',
+            neisArea: '행동특성 및 종합의견',
+            neisTone: '표준 서술형',
+            neisTraits: ['성실성', '배려심'],
+            neisKeyword: '',
+            neisStudentId: '',
+            neisSeed: 0,
+            neisOutput: '',
+            msgPreset: '결석·지각 안부',
+            msgTone: '정중함',
+            msgStudent: '',
+            msgDetail: '',
+            msgOutput: '',
+            polishInput: '',
+            polishOutput: '',
+            polishKeywords: []
+          };
+        }
+        const ui = state.aiUi;
+        const cls = getActiveClass();
+        const today = todayStr();
+
+        const TRAITS = ['성실성','배려심','리더십','협동심','문제해결력','발표력','자기주도성','탐구력','창의성','책임감','규칙준수','경청태도'];
+        const AREAS = ['행동특성 및 종합의견', '자율활동', '동아리활동', '교과세특'];
+        const TONES = ['표준 서술형', '간결 요약형', '성장 강조형'];
+
+        const byteLen = (str) => {
+          let b = 0;
+          for (const ch of String(str || '')) b += ch.charCodeAt(0) > 127 ? 3 : 1;
+          return b;
+        };
+
+        // --- 1. Local Class Briefing ---
+        const buildBriefing = () => {
+          const openTodos = (state.todos || []).filter(t => !t.done);
+          const unsubCount = (state.tasks || []).reduce((acc, tk) => {
+            if (tk.classId !== cls.id) return acc;
+            const miss = cls.students.filter(s => !(tk.submitted || []).includes(s.id)).length;
+            return acc + miss;
+          }, 0);
+          const attStats = {};
+          Object.entries(state.attendance || {}).forEach(([k, dayMap]) => {
+            if (!k.endsWith('|' + cls.id)) return;
+            Object.entries(dayMap || {}).forEach(([sid, rec]) => {
+              const st = normalizeAttStatus(rec && rec.status);
+              if (['결석','지각','조퇴','결과'].includes(st) || (st && st.includes('결석')) || (st && st.includes('지각'))) {
+                attStats[sid] = (attStats[sid] || 0) + 1;
+              }
+            });
+          });
+          const topAtt = Object.entries(attStats)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 3)
+            .map(([sid, cnt]) => {
+              const s = cls.students.find(x => x.id === sid);
+              return s ? `${s.name} (${cnt}회)` : null;
+            }).filter(Boolean);
+
+          const recordedIds = new Set((state.records || []).filter(r => r.classId === cls.id).map(r => r.studentId));
+          const noRecordStudents = cls.students.filter(s => !recordedIds.has(s.id));
+
+          const nowDt = new Date(today + 'T00:00:00');
+          const endDt = new Date(nowDt.getTime() + 7 * 86400000);
+          const upcoming = (state.calendarEvents || []).filter(ev => {
+            const d = new Date(ev.date + 'T00:00:00');
+            return d >= nowDt && d <= endDt;
+          }).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 5);
+
+          return { openTodos, unsubCount, topAtt, noRecordStudents, upcoming };
+        };
+
+        // --- 2. Local NEIS Record Draft Engine ---
+        const TRAIT_PHRASES = {
+          '성실성': ['맡은 역할과 학습 과제를 빠짐없이 완수하는 꾸준함을 보임', '매일 주어진 일과에 흔들림 없이 임하며 모범적인 태도를 유지함'],
+          '배려심': ['도움이 필요한 친구의 입장을 먼저 헤아리고 따뜻하게 다가가는 모습을 보임', '학급 구성원 간의 의견 차이가 있을 때 상대방을 존중하며 원만하게 조율함'],
+          '리더십': ['학급 공동의 목표를 위해 구성원들의 의견을 수렴하고 합리적으로 이끌어 감', '활동 과정에서 주도적으로 역할을 분배하며 팀이 안정적으로 협업하도록 지원함'],
+          '협동심': ['모둠 활동에서 자신의 몫을 다하면서도 동료와 적극적으로 소통하며 결과를 완성함', '공동 과제 해결 시 타인의 아이디어를 존중하고 유연하게 협력하는 태도가 돋보임'],
+          '문제해결력': ['예상치 못한 난관에 부딪혔을 때 원인을 차분히 분석하고 현실적인 대안을 제시함', '복잡한 과제를 단계별로 나누어 접근하며 스스로 해결책을 찾아내는 역량을 보임'],
+          '발표력': ['자신의 생각을 논리적으로 정리하여 또렷하고 설득력 있게 전달함', '질의응답 과정에서도 핵심을 놓치지 않고 차분하게 근거를 들어 설명함'],
+          '자기주도성': ['학습 계획을 스스로 점검하고 부족한 영역을 보완하는 실천력이 우수함', '수업 전후로 궁금한 점을 자발적으로 찾아 정리하며 학습의 깊이를 넓혀 감'],
+          '탐구력': ['교과 개념을 실생활 사례와 연결해 질문하며 호기심을 깊이 있게 확장함', '자료 조사와 비교 분석을 통해 현상의 원리를 체계적으로 이해하려는 자세를 보임'],
+          '창의성': ['기존 방식에 머무르지 않고 새로운 관점에서 참신한 아이디어를 제안함', '표현 및 제작 활동에서 자신만의 독창적인 발상을 균형 있게 녹여 냄'],
+          '책임감': ['한번 맡은 임무는 끝까지 완수하려는 신뢰감 있는 태도를 꾸준히 유지함', '공동의 약속과 기한을 철저히 지키며 학급 운영에 긍정적인 기여를 함'],
+          '규칙준수': ['학교와 학급의 기본 생활 규칙을 성실히 실천하며 안정적인 학습 분위기를 조성함', '시간 약속과 준비물 관리가 철저해 또래에게 좋은 본보기가 됨'],
+          '경청태도': ['다른 사람의 발언을 끝까지 집중해 듣고 핵심 내용을 존중하는 자세를 보임', '수업 중 교사와 친구들의 설명에 바르게 반응하며 원활한 상호작용을 이어 감']
+        };
+
+        const generateNeisDraft = () => {
+          const traits = ui.neisTraits.length ? ui.neisTraits : ['성실성'];
+          const seed = ui.neisSeed || 0;
+          const kw = (ui.neisKeyword || '').trim();
+          const areaIntro = {
+            '행동특성 및 종합의견': ['평소 학교생활 전반에서', '일상적인 학급 생활 속에서'],
+            '자율활동': ['학급 자율활동 및 공동체 행사에 참여하며', '다양한 자율활동 과정에서'],
+            '동아리활동': ['동아리 활동에 꾸준히 참여하며', '관심 분야를 중심으로 한 동아리 활동에서'],
+            '교과세특': ['교과 수업에 적극적인 태도로 참여하며', '수업 활동과 탐구 과제 수행 과정에서']
+          }[ui.neisArea] || ['평소 활동에서'];
+
+          const intro = areaIntro[seed % areaIntro.length] + (kw ? ` '${kw}' 활동에 적극 참여하여 ` : ' ');
+          const bodies = traits.map((t, idx) => {
+            const arr = TRAIT_PHRASES[t] || [t + '을(를) 바탕으로 긍정적인 모습을 보임'];
+            return arr[(seed + idx) % arr.length];
+          });
+
+          const closing = {
+            '표준 서술형': '앞으로도 자신의 강점을 바탕으로 꾸준한 성장이 기대됨.',
+            '간결 요약형': '꾸준한 실천력을 통해 한층 발전하는 모습을 보임.',
+            '성장 강조형': '경험을 발판 삼아 스스로 한계를 넓혀 가는 모습이 인상적이며, 향후 더욱 주도적인 성장이 기대됨.'
+          }[ui.neisTone] || '앞으로의 성장이 기대됨.';
+
+          if (ui.neisTone === '간결 요약형') {
+            return `${intro}${bodies.slice(0, 2).join('. ')}. ${closing}`.replace(/\s{2,}/g, ' ').trim();
+          }
+          return `${intro}${bodies.join('. ')}. ${closing}`.replace(/\s{2,}/g, ' ').trim();
+        };
+
+        // --- 3. Local Message Draft Engine ---
+        const generateMessageDraft = () => {
+          const stu = (ui.msgStudent || '학생').trim();
+          const det = (ui.msgDetail || '').trim();
+          const greet = ui.msgTone === '따뜻함'
+            ? `안녕하세요, 학부모님. ${cls.name} 담임교사입니다. 늘 가정에서 따뜻하게 살펴주셔서 감사합니다.`
+            : ui.msgTone === '간결함'
+              ? `안녕하세요, ${cls.name} 담임교사입니다.`
+              : `안녕하십니까, 학부모님. ${cls.name} 담임교사입니다.`;
+
+          const bodyMap = {
+            '결석·지각 안부': `오늘 ${stu} 학생의 출결 사항${det ? `(${det})` : ''}과 관련해 안부를 여쭙고자 연락드렸습니다. 건강이나 특이사항이 있으시면 편하실 때 회신 부탁드립니다.`,
+            '과제 미제출 안내': `${stu} 학생의 ${det || '최근 과제'} 제출이 아직 확인되지 않아 안내드립니다. 가정에서도 확인 후 기한 내 제출할 수 있도록 지도 부탁드립니다.`,
+            '칭찬·격려 문자': `최근 ${stu} 학생이 ${det || '학급 활동과 수업 태도에서 성실한 모습'}을 보여주어 기쁜 마음으로 소식 전해드립니다. 가정에서도 많은 격려 부탁드립니다.`,
+            '상담 일정 요청': `${stu} 학생의 학교생활 및 학습 현황을 함께 나누고자 상담을 요청드립니다.${det ? ` 희망 일정은 ${det}입니다.` : ' 편하신 날짜와 시간대를 회신해 주시면 조율하겠습니다.'}`,
+            '준비물/행사 안내': `다가오는 ${det || '학급 일정'}과 관련하여 준비 사항을 안내드립니다. 원활한 참여를 위해 미리 챙겨 보내주시면 감사하겠습니다.`
+          };
+          const end = ui.msgTone === '간결함' ? '감사합니다.' : '오늘도 평안한 하루 보내시길 바랍니다. 감사합니다.';
+          return `${greet}\n\n${bodyMap[ui.msgPreset] || ''}\n\n${end}`;
+        };
+
+        // --- 4. Local Text Polisher & Keyword Extractor ---
+        const runPolish = (raw) => {
+          const cleaned = String(raw || '')
+            .replace(/\r\n/g, '\n')
+            .replace(/[ \t]{2,}/g, ' ')
+            .replace(/\s+([.,!?])/g, '$1')
+            .replace(/\n{3,}/g, '\n\n')
+            .trim();
+          const stop = new Set(['있는','하는','그리고','하지만','또한','위한','통해','대한','경우','수업','학생','매우','정말','좀','것','수','등','및','이','가','은','는','을','를','에','의','로','으로','와','과']);
+          const freq = {};
+          (cleaned.match(/[가-힣]{2,}/g) || []).forEach(w => {
+            if (stop.has(w)) return;
+            freq[w] = (freq[w] || 0) + 1;
+          });
+          const keywords = Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([w, c]) => `${w}(${c})`);
+          const sentences = cleaned.split(/(?<=[.!?다임음함요])\s+|\n+/).map(s => s.trim()).filter(Boolean);
+          const polished = sentences.map(s => {
+            if (!/[.!?]$/.test(s)) return s + '.';
+            return s;
+          }).join(' ');
+          return { polished, keywords };
+        };
+
+        let bodyHtml = '';
+        if (ui.tab === 'brief') {
+          const br = buildBriefing();
+          bodyHtml = `
+            <div class="th-set-group">
+              <div class="th-set-hd">오늘의 학급 현황 요약 (${esc(cls.name)} · 기기 내부 자동 분석)</div>
+              <div class="th-set-row"><span>미완료 할 일</span><span>${br.openTodos.length}건</span></div>
+              <div class="th-set-row"><span>미제출 과제 합계</span><span>${br.unsubCount}건</span></div>
+              <div class="th-set-row"><span>누가기록 미작성 학생</span><span>${br.noRecordStudents.length}명</span></div>
+            </div>
+            <section class="card">
+              <div class="card-title" style="margin-bottom:8px;">출결 관심 필요 학생 (상위 3명)</div>
+              ${br.topAtt.length ? `<div class="th-chip-row">${br.topAtt.map(x => `<span class="th-chip">${esc(x)}</span>`).join('')}</div>` : `<div style="font-size:11.5px;color:var(--muted);">현재 누적된 결석·지각·조퇴 기록이 없습니다.</div>`}
+            </section>
+            <section class="card">
+              <div class="card-title" style="margin-bottom:8px;">다가오는 7일 학사일정</div>
+              ${br.upcoming.length ? br.upcoming.map(ev => `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f3f4f6;font-size:11.5px;"><span>${esc(ev.title)}</span><span style="color:var(--muted);">${esc(ev.date)}</span></div>`).join('') : `<div style="font-size:11.5px;color:var(--muted);">향후 7일 이내 등록된 일정이 없습니다.</div>`}
+            </section>
+          `;
+        } else if (ui.tab === 'neis') {
+          const out = ui.neisOutput || '';
+          bodyHtml = `
+            <section class="card">
+              <div class="th-grid-2" style="margin-bottom:8px;">
+                <div>
+                  <label class="th-fld-lbl">작성 영역</label>
+                  <select id="ai-neis-area" class="select">${AREAS.map(a => `<option value="${esc(a)}" ${ui.neisArea===a?'selected':''}>${esc(a)}</option>`).join('')}</select>
+                </div>
+                <div>
+                  <label class="th-fld-lbl">문장 톤</label>
+                  <select id="ai-neis-tone" class="select">${TONES.map(t => `<option value="${esc(t)}" ${ui.neisTone===t?'selected':''}>${esc(t)}</option>`).join('')}</select>
+                </div>
+              </div>
+              <div class="th-grid-2" style="margin-bottom:8px;">
+                <div>
+                  <label class="th-fld-lbl">학생 선택 (누가기록 저장용)</label>
+                  <select id="ai-neis-stu" class="select">
+                    <option value="">선택 안 함</option>
+                    ${cls.students.map(s => `<option value="${esc(s.id)}" ${ui.neisStudentId===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="th-fld-lbl">핵심 활동 키워드 (선택)</label>
+                  <input id="ai-neis-kw" class="input" placeholder="예: 학급 반장, 과학 탐구" value="${esc(ui.neisKeyword || '')}" />
+                </div>
+              </div>
+              <label class="th-fld-lbl">강점·특성 선택 (여러 개 가능)</label>
+              <div class="th-chip-row" style="margin-top:4px;margin-bottom:10px;">
+                ${TRAITS.map(tr => {
+                  const on = ui.neisTraits.includes(tr);
+                  return `<button type="button" class="th-chip" data-ai-trait="${esc(tr)}" style="cursor:pointer;${on ? 'background:#e6e8f5;border-color:#cfd4eb;color:#111827;' : ''}">${esc(tr)}</button>`;
+                }).join('')}
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="th-cta-btn" id="btn-ai-neis-gen" style="margin-top:0;">초안 생성</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-ai-neis-regen">문장 바꿔서 재생성</button>
+              </div>
+            </section>
+            ${out ? `
+              <section class="card">
+                <div class="card-header" style="margin-bottom:6px;">
+                  <div class="card-title">생성된 초안</div>
+                  <span style="font-size:10.5px;color:var(--muted);">${out.length}자 · ${byteLen(out)} byte</span>
+                </div>
+                <textarea id="ai-neis-out" class="textarea" rows="5" style="margin-bottom:8px;">${esc(out)}</textarea>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-soft btn-sm" id="btn-ai-neis-copy">복사</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-ai-neis-save">누가기록에 저장</button>
+                </div>
+              </section>
+            ` : ''}
+          `;
+        } else if (ui.tab === 'msg') {
+          const out = ui.msgOutput || '';
+          bodyHtml = `
+            <section class="card">
+              <div class="th-grid-2" style="margin-bottom:8px;">
+                <div>
+                  <label class="th-fld-lbl">상황 선택</label>
+                  <select id="ai-msg-preset" class="select">
+                    ${['결석·지각 안부','과제 미제출 안내','칭찬·격려 문자','상담 일정 요청','준비물/행사 안내'].map(p => `<option value="${esc(p)}" ${ui.msgPreset===p?'selected':''}>${esc(p)}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="th-fld-lbl">어조</label>
+                  <select id="ai-msg-tone" class="select">
+                    ${['정중함','따뜻함','간결함'].map(t => `<option value="${esc(t)}" ${ui.msgTone===t?'selected':''}>${esc(t)}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+              <div class="th-grid-2" style="margin-bottom:10px;">
+                <div>
+                  <label class="th-fld-lbl">학생 이름</label>
+                  <input id="ai-msg-stu" class="input" placeholder="예: 김민서" value="${esc(ui.msgStudent || '')}" />
+                </div>
+                <div>
+                  <label class="th-fld-lbl">세부 내용 (선택)</label>
+                  <input id="ai-msg-det" class="input" placeholder="예: 독후감 제출, 감기 증상" value="${esc(ui.msgDetail || '')}" />
+                </div>
+              </div>
+              <button type="button" class="th-cta-btn" id="btn-ai-msg-gen" style="margin-top:0;">문자·알림장 초안 생성</button>
+            </section>
+            ${out ? `
+              <section class="card">
+                <div class="card-title" style="margin-bottom:6px;">완성된 문구</div>
+                <textarea id="ai-msg-out" class="textarea" rows="6" style="margin-bottom:8px;">${esc(out)}</textarea>
+                <button type="button" class="btn btn-soft btn-sm" id="btn-ai-msg-copy">문구 복사</button>
+              </section>
+            ` : ''}
+          `;
+        } else {
+          bodyHtml = `
+            <section class="card">
+              <label class="th-fld-lbl">다듬을 메모·문장 붙여넣기</label>
+              <textarea id="ai-pol-in" class="textarea" rows="5" placeholder="거칠게 적은 회의 메모나 관찰 기록을 넣으면 띄어쓰기·문장부호 정리와 핵심어를 추출합니다." style="margin-bottom:8px;">${esc(ui.polishInput || '')}</textarea>
+              <button type="button" class="th-cta-btn" id="btn-ai-pol-run" style="margin-top:0;">정리 · 핵심어 추출</button>
+            </section>
+            ${ui.polishOutput ? `
+              <section class="card">
+                <div class="card-title" style="margin-bottom:6px;">정리 결과</div>
+                <textarea class="textarea" rows="5" style="margin-bottom:8px;">${esc(ui.polishOutput)}</textarea>
+                ${ui.polishKeywords.length ? `<div class="th-chip-row">${ui.polishKeywords.map(k => `<span class="th-chip">${esc(k)}</span>`).join('')}</div>` : ''}
+              </section>
+            ` : ''}
+          `;
+        }
+
+        container.innerHTML = `
+          ${screenBannerHtml('ai', `<span style="font-size:10.5px;color:var(--muted);">외부 전송 없음 · 비용 0원</span>`)}
+          <div class="th-seg" style="display:flex;width:100%;margin-bottom:10px;">
+            <button type="button" data-ai-tab="brief" class="${ui.tab==='brief'?'active':''}" style="flex:1;">학급 브리핑</button>
+            <button type="button" data-ai-tab="neis" class="${ui.tab==='neis'?'active':''}" style="flex:1;">생기부 초안</button>
+            <button type="button" data-ai-tab="msg" class="${ui.tab==='msg'?'active':''}" style="flex:1;">상담·알림장</button>
+            <button type="button" data-ai-tab="polish" class="${ui.tab==='polish'?'active':''}" style="flex:1;">문장 다듬기</button>
+          </div>
+          ${bodyHtml}
+        `;
+
+        container.querySelectorAll('[data-ai-tab]').forEach(btn => {
+          btn.onclick = () => { ui.tab = btn.dataset.aiTab; saveState(); render(); };
+        });
+        container.querySelectorAll('[data-ai-trait]').forEach(btn => {
+          btn.onclick = () => {
+            const tr = btn.dataset.aiTrait;
+            const i = ui.neisTraits.indexOf(tr);
+            if (i >= 0) ui.neisTraits.splice(i, 1);
+            else ui.neisTraits.push(tr);
+            saveState(); render();
+          };
+        });
+        const copyText = async (txt) => {
+          try { await navigator.clipboard.writeText(txt); showToast('클립보드에 복사했습니다.'); }
+          catch (e) { showToast('복사 권한이 없습니다. 직접 선택해 복사해 주세요.'); }
+        };
+
+        const bNeisGen = document.getElementById('btn-ai-neis-gen');
+        if (bNeisGen) bNeisGen.onclick = () => {
+          ui.neisArea = document.getElementById('ai-neis-area').value;
+          ui.neisTone = document.getElementById('ai-neis-tone').value;
+          ui.neisStudentId = document.getElementById('ai-neis-stu').value;
+          ui.neisKeyword = document.getElementById('ai-neis-kw').value;
+          ui.neisOutput = generateNeisDraft();
+          saveState(); render();
+        };
+        const bNeisRegen = document.getElementById('btn-ai-neis-regen');
+        if (bNeisRegen) bNeisRegen.onclick = () => {
+          ui.neisArea = document.getElementById('ai-neis-area').value;
+          ui.neisTone = document.getElementById('ai-neis-tone').value;
+          ui.neisStudentId = document.getElementById('ai-neis-stu').value;
+          ui.neisKeyword = document.getElementById('ai-neis-kw').value;
+          ui.neisSeed = (ui.neisSeed || 0) + 1;
+          ui.neisOutput = generateNeisDraft();
+          saveState(); render();
+        };
+        const bNeisCopy = document.getElementById('btn-ai-neis-copy');
+        if (bNeisCopy) bNeisCopy.onclick = () => copyText(document.getElementById('ai-neis-out').value);
+        const bNeisSave = document.getElementById('btn-ai-neis-save');
+        if (bNeisSave) bNeisSave.onclick = () => {
+          const textVal = document.getElementById('ai-neis-out').value.trim();
+          if (!textVal) return showToast('저장할 초안이 없습니다.');
+          if (!ui.neisStudentId) return showToast('학생을 먼저 선택해 주세요.');
+          if (!Array.isArray(state.records)) state.records = [];
+          state.records.unshift({
+            id: 'rec_ai_' + Date.now(),
+            date: today,
+            classId: cls.id,
+            studentId: ui.neisStudentId,
+            tag: ui.neisArea === '교과세특' ? '학습' : '생활',
+            text: textVal
+          });
+          saveState();
+          showToast('선택한 학생의 누가기록에 저장했습니다.');
+        };
+
+        const bMsgGen = document.getElementById('btn-ai-msg-gen');
+        if (bMsgGen) bMsgGen.onclick = () => {
+          ui.msgPreset = document.getElementById('ai-msg-preset').value;
+          ui.msgTone = document.getElementById('ai-msg-tone').value;
+          ui.msgStudent = document.getElementById('ai-msg-stu').value;
+          ui.msgDetail = document.getElementById('ai-msg-det').value;
+          ui.msgOutput = generateMessageDraft();
+          saveState(); render();
+        };
+        const bMsgCopy = document.getElementById('btn-ai-msg-copy');
+        if (bMsgCopy) bMsgCopy.onclick = () => copyText(document.getElementById('ai-msg-out').value);
+
+        const bPol = document.getElementById('btn-ai-pol-run');
+        if (bPol) bPol.onclick = () => {
+          ui.polishInput = document.getElementById('ai-pol-in').value;
+          const res = runPolish(ui.polishInput);
+          ui.polishOutput = res.polished;
+          ui.polishKeywords = res.keywords;
+          saveState(); render();
+        };
+      }
+
       function renderBackupScreen(container) {
+        if (!state.schoolConfig) state.schoolConfig = { year: '2026', grade: '2', room: '3', maxPeriod: '6' };
+        if (!state.teacherMode) state.teacherMode = 'homeroom';
+        if (!state.neis) state.neis = { apiKey: '', officeCode: '', officeName: '', schoolCode: '', schoolName: '', lastQuery: '', syncMonth: todayStr().slice(0,7), lastSyncText: '' };
+        const neis = state.neis;
+        const t = state.teacher || { school: 'OO중학교 · 2학년 3반', name: '김하윤 선생님' };
+
         container.innerHTML = `
           ${screenBannerHtml('backup')}
+
+          <div class="th-set-group">
+            <div class="th-set-hd">계정 · 학교 정보</div>
+            <div class="th-set-row">
+              <div>
+                <div>${esc(t.name)}</div>
+                <div style="font-size:11px;color:var(--muted);margin-top:2px;">${esc(t.school)}</div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-set-edit-teacher">수정</button>
+            </div>
+          </div>
+
+          <div class="th-set-group">
+            <div class="th-set-hd">앱 환경</div>
+            <div class="th-set-row">
+              <span>학년도</span>
+              <select id="sel-set-year" class="select" style="width:auto;padding:4px 8px;font-size:11.5px;">
+                ${['2025','2026','2027'].map(y => `<option value="${y}" ${String(state.schoolConfig.year)===y?'selected':''}>${y}학년도</option>`).join('')}
+              </select>
+            </div>
+            <div class="th-set-row">
+              <span>교사 모드</span>
+              <div class="th-seg">
+                <button type="button" data-tmode="homeroom" class="${state.teacherMode==='homeroom'?'active':''}">담임</button>
+                <button type="button" data-tmode="specialist" class="${state.teacherMode==='specialist'?'active':''}">전담</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="th-set-group">
+            <div class="th-set-hd">앱 정보</div>
+            <div class="th-set-row">
+              <span>디지털 교무수첩</span>
+              <span style="font-size:11px;color:var(--muted);">로컬 저장 전용 · v2.0</span>
+            </div>
+          </div>
+
+          
+          <div class="th-set-group">
+            <div class="th-set-hd">나이스(NEIS) 무료 공공데이터 연동 (급식 · 학사일정 · 시간표)</div>
+            <div style="padding:12px 13px;display:flex;flex-direction:column;gap:9px;">
+              <div style="font-size:11px;color:var(--muted);line-height:1.5;">
+                교육부 나이스(open.neis.go.kr) 무료 공공데이터로 급식표·학사일정·기초 시간표만 불러옵니다. 학생 개인 기록(이름·출결·상담·성적)은 법적·개인정보 보호를 위해 외부 서버와 연동하지 않고 현재 기기에만 안전하게 저장됩니다.
+              </div>
+              <div>
+                <label class="th-fld-lbl">나이스 인증키 (선택 · 기기에만 저장)</label>
+                <div style="display:flex;gap:6px;">
+                  <input id="neis-api-key" type="password" class="input" style="flex:1;font-size:11.5px;" placeholder="발급받은 나이스 인증키 입력" value="${esc(neis.apiKey || '')}" />
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-neis-save-key" style="white-space:nowrap;">저장</button>
+                </div>
+              </div>
+              <div>
+                <label class="th-fld-lbl">학교 검색</label>
+                <div style="display:flex;gap:6px;">
+                  <input id="neis-school-q" class="input" style="flex:1;font-size:11.5px;" placeholder="예: 부산중학교, 연제초등학교" value="${esc(neis.lastQuery || '')}" />
+                  <button type="button" class="btn btn-soft btn-sm" id="btn-neis-search" style="white-space:nowrap;">검색</button>
+                </div>
+                <div id="neis-search-results" style="margin-top:6px;display:flex;flex-direction:column;gap:4px;"></div>
+              </div>
+              ${neis.schoolCode ? `
+                <div style="display:flex;align-items:center;justify-content:space-between;background:#fafbfe;border:1px solid var(--border);border-radius:9px;padding:8px 10px;">
+                  <div>
+                    <div style="font-size:12px;color:var(--ink);">${esc(neis.schoolName)}</div>
+                    <div style="font-size:10.5px;color:var(--muted);">${esc(neis.officeName || neis.officeCode)} · ${esc(neis.schoolCode)}</div>
+                  </div>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-neis-clear-school">해제</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <input id="neis-sync-month" type="month" class="input" style="width:auto;font-size:11.5px;" value="${esc(neis.syncMonth || todayStr().slice(0,7))}" />
+                  <button type="button" class="th-cta-btn" id="btn-neis-sync-all" style="margin-top:0;">급식·학사일정·시간표 모두 불러오기</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-neis-sync-meal">급식만</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-neis-sync-sched">학사일정만</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-neis-sync-tt">시간표만</button>
+                </div>
+              ` : ''}
+              <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink);cursor:pointer;">
+                <input id="neis-auto-monthly" type="checkbox" ${neis.autoMonthlySync !== false ? 'checked' : ''} />
+                <span>달이 바뀔 때 앱을 열면 자동으로 이번 달 급식·학사일정·시간표 업데이트</span>
+              </label>
+              <div id="neis-sync-status" style="font-size:11px;color:var(--muted);">${neis.lastSyncText ? esc(neis.lastSyncText) : '학교를 선택하면 월별 급식표와 학사일정을 한 번에 가져올 수 있습니다.'}</div>
+            </div>
+          </div>
+
           <section class="card">
             <div class="card-title" style="margin-bottom:8px;">${uiIco('lock', 16)}<span>개인정보 보호 안내</span></div>
-            <div style="font-size:13px;color:var(--muted);line-height:1.6;">
-              학생 이름·출결·상담·평가 기록은 외부 서버로 전송되지 않고 현재 사용 중인 기기에만 안전하게 저장됩니다.
+            <div style="font-size:12px;color:var(--muted);line-height:1.6;">
+              학생 이름·출결·상담·평가 기록은 외부 서버로 전송되지 않고 현재 사용 중인 기기에만 저장됩니다.
               학기 말이나 기기 변경 시 아래 백업 파일로 내보내 보관하세요.
             </div>
           </section>
@@ -3131,6 +4300,245 @@
             </div>
           </section>
         `;
+
+        document.getElementById('sel-set-year').onchange = (e) => {
+          state.schoolConfig.year = e.target.value;
+          saveState();
+          showToast(`${e.target.value}학년도로 설정했습니다.`);
+        };
+        container.querySelectorAll('[data-tmode]').forEach(btn => {
+          btn.onclick = () => {
+            state.teacherMode = btn.dataset.tmode;
+            saveState();
+            render();
+            showToast(state.teacherMode === 'homeroom' ? '담임 교사 모드로 전환했습니다.' : '교과 전담 모드로 전환했습니다.');
+          };
+        });
+        document.getElementById('btn-set-edit-teacher').onclick = () => {
+          openModal(`
+            <div class="modal-hd">${uiIco('school', 16)}<span>선생님 · 학교 정보 수정</span></div>
+            <label class="th-fld-lbl">선생님 성함</label>
+            <input id="m-t-name" class="input" style="margin-bottom:10px;" value="${esc(t.name)}" />
+            <label class="th-fld-lbl">소속 학교 / 담당 반</label>
+            <input id="m-t-school" class="input" style="margin-bottom:14px;" value="${esc(t.school)}" />
+            <div class="row" style="justify-content:flex-end;">
+              <button type="button" class="btn btn-outline" id="m-cancel">취소</button>
+              <button type="button" class="btn btn-primary" id="m-save-t">저장</button>
+            </div>
+          `);
+          document.getElementById('m-cancel').onclick = closeModal;
+          document.getElementById('m-save-t').onclick = () => {
+            const name = document.getElementById('m-t-name').value.trim();
+            const school = document.getElementById('m-t-school').value.trim();
+            if (!name) return showToast('선생님 성함을 입력해 주세요.');
+            state.teacher = { name, school: school || t.school };
+            saveState(); closeModal(); render();
+            showToast('정보가 저장되었습니다.');
+          };
+        };
+
+        
+        const setNeisStatus = (msg) => {
+          const el = document.getElementById('neis-sync-status');
+          if (el) el.textContent = msg;
+        };
+        const btnSaveKey = document.getElementById('btn-neis-save-key');
+        if (btnSaveKey) {
+          btnSaveKey.onclick = () => {
+            neis.apiKey = document.getElementById('neis-api-key').value.trim();
+            saveState();
+            showToast(neis.apiKey ? '나이스 인증키를 저장했습니다.' : '인증키를 비웠습니다.');
+          };
+        }
+        const btnNeisSearch = document.getElementById('btn-neis-search');
+        if (btnNeisSearch) {
+          btnNeisSearch.onclick = async () => {
+            const q = document.getElementById('neis-school-q').value.trim();
+            const key = document.getElementById('neis-api-key').value.trim();
+            if (!q) return showToast('학교 이름을 입력해 주세요.');
+            neis.lastQuery = q;
+            neis.apiKey = key;
+            saveState();
+            if (!key) {
+              setNeisStatus('먼저 무료 나이스 인증키를 입력·저장해 주세요.');
+              return showToast('나이스 인증키가 필요합니다.');
+            }
+            const resBox = document.getElementById('neis-search-results');
+            resBox.innerHTML = '<div style="font-size:11px;color:var(--muted);">학교를 검색하는 중...</div>';
+            try {
+              const url = `https://open.neis.go.kr/hub/schoolInfo?KEY=${encodeURIComponent(key)}&Type=json&pIndex=1&pSize=15&SCHUL_NM=${encodeURIComponent(q)}`;
+              const r = await fetch(url);
+              const data = await r.json();
+              const rows = (data.schoolInfo && data.schoolInfo[1] && data.schoolInfo[1].row) || [];
+              if (!rows.length) {
+                const msg = (data.RESULT && data.RESULT.MESSAGE) || '검색 결과가 없습니다.';
+                resBox.innerHTML = `<div style="font-size:11px;color:var(--muted);">${esc(msg)}</div>`;
+                return;
+              }
+              resBox.innerHTML = rows.map((sc, i) => `
+                <button type="button" class="btn btn-outline btn-sm" data-neis-pick="${i}" style="justify-content:space-between;width:100%;text-align:left;">
+                  <span>${esc(sc.SCHUL_NM)}</span>
+                  <span style="color:var(--muted);font-size:10.5px;">${esc(sc.ATPT_OFCDC_SC_NM || '')}</span>
+                </button>
+              `).join('');
+              resBox.querySelectorAll('[data-neis-pick]').forEach(btn => {
+                btn.onclick = () => {
+                  const sc = rows[Number(btn.dataset.neisPick)];
+                  neis.officeCode = sc.ATPT_OFCDC_SC_CODE;
+                  neis.officeName = sc.ATPT_OFCDC_SC_NM || '';
+                  neis.schoolCode = sc.SD_SCHUL_CODE;
+                  neis.schoolName = sc.SCHUL_NM;
+                  saveState();
+                  render();
+                  showToast(`${sc.SCHUL_NM} 학교를 연결했습니다.`);
+                };
+              });
+            } catch (err) {
+              resBox.innerHTML = '<div style="font-size:11px;color:var(--muted);">네트워크 오류 또는 인증키를 확인해 주세요.</div>';
+            }
+          };
+        }
+        const btnClearSchool = document.getElementById('btn-neis-clear-school');
+        if (btnClearSchool) {
+          btnClearSchool.onclick = () => {
+            neis.officeCode = ''; neis.officeName = ''; neis.schoolCode = ''; neis.schoolName = '';
+            saveState(); render();
+          };
+        }
+        const getMonthRange = (ym) => {
+          const [y, m] = ym.split('-').map(Number);
+          const last = new Date(y, m, 0).getDate();
+          const ymCompact = ym.replace('-', '');
+          return { from: `${ymCompact}01`, to: `${ymCompact}${String(last).padStart(2, '0')}` };
+        };
+        const fetchNeisMeals = async (ym) => {
+          const { from, to } = getMonthRange(ym);
+          const url = `https://open.neis.go.kr/hub/mealServiceDietInfo?KEY=${encodeURIComponent(neis.apiKey)}&Type=json&pIndex=1&pSize=100&ATPT_OFCDC_SC_CODE=${encodeURIComponent(neis.officeCode)}&SD_SCHUL_CODE=${encodeURIComponent(neis.schoolCode)}&MLSV_FROM_YMD=${from}&MLSV_TO_YMD=${to}`;
+          const r = await fetch(url);
+          const data = await r.json();
+          const rows = (data.mealServiceDietInfo && data.mealServiceDietInfo[1] && data.mealServiceDietInfo[1].row) || [];
+          if (!state.meals) state.meals = {};
+          let cnt = 0;
+          rows.forEach(item => {
+            const ymd = String(item.MLSV_YMD || '');
+            if (ymd.length !== 8) return;
+            if (item.MMEAL_SC_NM && item.MMEAL_SC_NM !== '중식' && rows.some(x => x.MLSV_YMD === item.MLSV_YMD && x.MMEAL_SC_NM === '중식')) return;
+            const ds = `${ymd.slice(0,4)}-${ymd.slice(4,6)}-${ymd.slice(6,8)}`;
+            const cleanMenu = String(item.DDISH_NM || '')
+              .replace(/<br\s*\/?>/gi, ' · ')
+              .replace(/\([^)]*\)/g, '')
+              .replace(/\s*·\s*/g, ' · ')
+              .replace(/\s{2,}/g, ' ')
+              .trim();
+            const kcalMatch = String(item.CAL_INFO || '').match(/[\d.]+/);
+            state.meals[ds] = { menu: cleanMenu, kcal: kcalMatch ? kcalMatch[0] : '' };
+            cnt++;
+          });
+          return cnt;
+        };
+        const fetchNeisSchedule = async (ym) => {
+          const { from, to } = getMonthRange(ym);
+          const url = `https://open.neis.go.kr/hub/SchoolSchedule?KEY=${encodeURIComponent(neis.apiKey)}&Type=json&pIndex=1&pSize=100&ATPT_OFCDC_SC_CODE=${encodeURIComponent(neis.officeCode)}&SD_SCHUL_CODE=${encodeURIComponent(neis.schoolCode)}&AA_FROM_YMD=${from}&AA_TO_YMD=${to}`;
+          const r = await fetch(url);
+          const data = await r.json();
+          const rows = (data.SchoolSchedule && data.SchoolSchedule[1] && data.SchoolSchedule[1].row) || [];
+          if (!Array.isArray(state.calendarEvents)) state.calendarEvents = [];
+          const existing = new Set(state.calendarEvents.map(ev => `${ev.date}|${ev.title}`));
+          let added = 0;
+          rows.forEach(item => {
+            const ymd = String(item.AA_YMD || '');
+            const title = String(item.EVENT_NM || '').trim();
+            if (ymd.length !== 8 || !title) return;
+            const ds = `${ymd.slice(0,4)}-${ymd.slice(4,6)}-${ymd.slice(6,8)}`;
+            const key = `${ds}|${title}`;
+            if (existing.has(key)) return;
+            const kind = String(item.SBTR_DD_SC_NM || '');
+            const isHol = kind.includes('공휴') || kind.includes('휴업');
+            state.calendarEvents.push({
+              id: 'neis_' + ymd + '_' + added + '_' + Date.now(),
+              date: ds,
+              title,
+              type: isHol ? '공휴일' : '행사',
+              scope: '학교'
+            });
+            existing.add(key);
+            added++;
+          });
+          return added;
+        };
+        const fetchNeisTimetable = async (ym) => {
+          const sn = String(neis.schoolName || '');
+          let ep = 'misTimetable';
+          if (sn.includes('초등')) ep = 'elsTimetable';
+          else if (sn.includes('고등') || sn.includes('여고') || sn.includes('과고')) ep = 'hisTimetable';
+          const cfg = state.schoolConfig || { grade: '2', room: '3' };
+          const { from, to } = getMonthRange(ym);
+          const url = `https://open.neis.go.kr/hub/${ep}?KEY=${encodeURIComponent(neis.apiKey)}&Type=json&pIndex=1&pSize=200&ATPT_OFCDC_SC_CODE=${encodeURIComponent(neis.officeCode)}&SD_SCHUL_CODE=${encodeURIComponent(neis.schoolCode)}&GRADE=${encodeURIComponent(cfg.grade || '1')}&CLASS_NM=${encodeURIComponent(cfg.room || '1')}&TI_FROM_YMD=${from}&TI_TO_YMD=${to}`;
+          const r = await fetch(url);
+          const data = await r.json();
+          const rows = (data[ep] && data[ep][1] && data[ep][1].row) || [];
+          if (!state.timetable) state.timetable = {};
+          const dowNames = ['일','월','화','수','목','금','토'];
+          let cnt = 0;
+          rows.forEach(item => {
+            const ymd = String(item.ALL_TI_YMD || '');
+            const p = String(item.PERIO || '').trim();
+            const subj = String(item.ITRT_CNTNT || '').replace(/^-/, '').trim();
+            if (ymd.length !== 8 || !p || !subj) return;
+            const dt = new Date(Number(ymd.slice(0,4)), Number(ymd.slice(4,6))-1, Number(ymd.slice(6,8)));
+            const dn = dowNames[dt.getDay()];
+            if (!['월','화','수','목','금'].includes(dn)) return;
+            const key = `${dn}-${p}`;
+            if (!state.timetable[key] || !state.timetable[key].subj) {
+              state.timetable[key] = { subj, cls: '', role: '교과', note: '' };
+              cnt++;
+            }
+          });
+          return cnt;
+        };
+        const runNeisSync = async (doMeal, doSched, doTt) => {
+          const keyEl = document.getElementById('neis-api-key');
+          if (keyEl) neis.apiKey = keyEl.value.trim();
+          const ymEl = document.getElementById('neis-sync-month');
+          const ym = (ymEl && ymEl.value) || todayStr().slice(0,7);
+          neis.syncMonth = ym;
+          if (!neis.apiKey) return showToast('나이스 인증키를 먼저 입력해 주세요.');
+          if (!neis.schoolCode) return showToast('학교를 먼저 선택해 주세요.');
+          setNeisStatus(`${ym} 데이터를 불러오는 중...`);
+          try {
+            const parts = [];
+            if (doMeal) {
+              const mc = await fetchNeisMeals(ym);
+              state.mealMonth = ym;
+              parts.push(`급식 ${mc}일`);
+            }
+            if (doSched) {
+              const sc = await fetchNeisSchedule(ym);
+              parts.push(`학사일정 ${sc}건 추가`);
+            }
+            if (doTt) {
+              const tc = await fetchNeisTimetable(ym);
+              parts.push(`시간표 ${tc}칸 반영`);
+            }
+            neis.lastSyncText = `${neis.schoolName} · ${ym} 동기화 완료 (${parts.join(', ')})`;
+            if (doMeal && doSched && doTt) neis.lastAutoSyncMonth = ym;
+            saveState();
+            setNeisStatus(neis.lastSyncText);
+            showToast(neis.lastSyncText);
+          } catch (err) {
+            setNeisStatus('불러오기 실패: 인증키·네트워크 또는 브라우저 CORS 설정을 확인해 주세요.');
+          }
+        };
+        const bAll = document.getElementById('btn-neis-sync-all');
+        const bMeal = document.getElementById('btn-neis-sync-meal');
+        const bSched = document.getElementById('btn-neis-sync-sched');
+        const chkAuto = document.getElementById('neis-auto-monthly');
+        if (chkAuto) chkAuto.onchange = (e) => { neis.autoMonthlySync = !!e.target.checked; saveState(); };
+        const bTt = document.getElementById('btn-neis-sync-tt');
+        if (bAll) bAll.onclick = () => runNeisSync(true, true, true);
+        if (bMeal) bMeal.onclick = () => runNeisSync(true, false, false);
+        if (bSched) bSched.onclick = () => runNeisSync(false, true, false);
+        if (bTt) bTt.onclick = () => runNeisSync(false, false, true);
 
         document.getElementById('btn-export-csv').onclick = () => {
           const rows = [['날짜', '학급', '학생', '분류', '내용']];
@@ -3164,7 +4572,13 @@
       }
 
       document.getElementById('btn-logout').addEventListener('click', () => {
-        closeDrawer(); currentLoginQuote = ''; authStep = 'splash'; render();
+        state.autoLoggedIn = false;
+        saveState();
+        closeDrawer();
+        currentLoginQuote = '';
+        authMode = 'login';
+        authStep = 'login';
+        render();
       });
 
       function renderAuth() {
@@ -3179,34 +4593,119 @@
         appShell.classList.add('hidden');
         authView.classList.remove('hidden');
 
-        const t = state.teacher || { school: 'OO중학교 · 2학년 3반', name: '김하윤 선생님' };
+        if (!state.neis) state.neis = { apiKey: '', officeCode: '', officeName: '', schoolCode: '', schoolName: '', level: '', lastQuery: '', syncMonth: todayStr().slice(0,7), lastSyncText: '', autoMonthlySync: true };
+        const t = state.teacher || { school: '', name: '' };
+        const acc = state.account || { id: '', password: '' };
         const isSplash = authStep === 'splash';
+        const isSignup = authMode === 'signup';
         if (isSplash || !currentLoginQuote) currentLoginQuote = pickEduQuote();
+
+        const loginCardHtml = `
+          <div class="login-card" style="max-width:390px;width:100%;">
+            <div style="text-align:center;margin-bottom:20px;">
+              <div style="font-size:20px;font-weight:500;color:#111827;margin-bottom:4px;">디지털 교무수첩</div>
+              <div style="font-size:12px;color:var(--muted);">선생님의 하루를 더 가볍게</div>
+            </div>
+            <label style="font-size:11.5px;font-weight:400;color:var(--muted);">아이디 (이메일)</label>
+            <input id="login-id" class="input" style="margin:4px 0 11px;padding:10px 12px;" placeholder="가입할 때 쓴 아이디 또는 이메일" value="${esc(acc.id || '')}" />
+            <label style="font-size:11.5px;font-weight:400;color:var(--muted);">비밀번호</label>
+            <input id="login-pin" type="password" class="input" style="margin:4px 0 16px;padding:10px 12px;" placeholder="비밀번호 입력" />
+            <button type="button" class="btn" id="btn-do-login" style="width:100%;padding:11px;font-size:13px;font-weight:500;background:#e6e8f5;color:#111827;border:1px solid #cfd4eb;">
+              로그인
+            </button>
+            <div style="text-align:center;margin-top:16px;font-size:12px;color:var(--muted);">
+              계정이 없으신가요?
+              <button type="button" id="btn-go-signup" style="border:none;background:transparent;color:#111827;font-weight:500;cursor:pointer;text-decoration:underline;margin-left:4px;">회원가입</button>
+            </div>
+            <div style="text-align:center;margin-top:10px;">
+              <button type="button" id="btn-guest-try" style="border:none;background:transparent;color:var(--muted);font-size:11.5px;cursor:pointer;text-decoration:underline;">먼저 둘러보기 (가입 없이 체험)</button>
+            </div>
+          </div>
+        `;
+
+        const signupCardHtml = `
+          <div class="login-card" style="max-width:420px;width:100%;">
+            <div style="font-size:17px;font-weight:500;color:#111827;margin-bottom:3px;">회원가입</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-bottom:13px;">
+              최초 1회만 입력하면 다음부터 자동 로그인됩니다. (기기 내부 전용 저장)
+            </div>
+
+            <label style="font-size:11.5px;font-weight:400;color:var(--muted);display:flex;justify-content:space-between;align-items:center;">
+              <span>학교 빠르게 찾기 (지역 · 초중고 선택)</span>
+              <button type="button" id="btn-login-key-toggle" style="border:none;background:transparent;color:var(--muted);font-size:10.5px;cursor:pointer;text-decoration:underline;padding:0;">${state.neis.apiKey ? '인증키 저장됨' : '인증키 입력'}</button>
+            </label>
+            <div id="login-neis-key-wrap" style="display:none;margin:4px 0 6px;">
+              <div style="display:flex;gap:5px;">
+                <input id="login-neis-key" type="password" class="input" style="flex:1;font-size:11px;padding:6px 8px;" placeholder="무료 나이스 인증키(open.neis.go.kr)" value="${esc(state.neis.apiKey || '')}" />
+                <button type="button" id="btn-login-key-save" class="btn btn-outline btn-sm" style="white-space:nowrap;">저장</button>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:4px 0 6px;">
+              <select id="login-region-sel" class="select" style="font-size:11px;padding:6px 6px;">
+                <option value="">시·도</option>
+                ${[['B10','서울'],['C10','부산'],['D10','대구'],['E10','인천'],['F10','광주'],['G10','대전'],['H10','울산'],['I10','세종'],['J10','경기'],['K10','강원'],['M10','충북'],['N10','충남'],['P10','전북'],['Q10','전남'],['R10','경북'],['S10','경남'],['T10','제주']].map(([code, nm]) => `<option value="${code}" ${state.neis.officeCode===code?'selected':''}>${nm}</option>`).join('')}
+              </select>
+              <select id="login-gu-sel" class="select" style="font-size:11px;padding:6px 6px;">
+                <option value="">구·군 전체</option>
+                ${state.neis.district ? `<option value="${esc(state.neis.district)}" selected>${esc(state.neis.district)}</option>` : ''}
+              </select>
+              <div class="th-seg" style="display:flex;align-items:center;padding:2px;">
+                ${['초','중','고'].map(lv => `<button type="button" data-login-lvl="${lv}" class="${(state.neis.level || '')===lv?'active':''}" style="flex:1;padding:5px 0;font-size:10.5px;">${lv}</button>`).join('')}
+              </div>
+            </div>
+            <div id="login-school-picker" style="display:none;margin-bottom:8px;border:1px solid var(--border);border-radius:10px;background:#fafbfe;padding:6px;">
+              <input id="login-school-filter" class="input" style="font-size:11px;padding:5px 8px;margin-bottom:5px;" placeholder="학교명 입력 (예: 명호, 명호초)" />
+              <div id="login-school-list" style="max-height:112px;overflow-y:auto;display:flex;flex-direction:column;gap:3px;"></div>
+            </div>
+            <div id="login-neis-badge" style="font-size:10.5px;color:#374151;margin:-2px 0 7px;min-height:14px;">
+              ${state.neis.schoolCode ? `✓ 자동 연동됨: ${esc(state.neis.schoolName)} (${esc(state.neis.officeCode)} · ${esc(state.neis.schoolCode)})` : ''}
+            </div>
+
+            <label style="font-size:11.5px;font-weight:400;color:var(--muted);">소속 학교</label>
+            <input id="signup-school" class="input" style="margin:4px 0 8px;" placeholder="위에서 선택하면 자동 입력됩니다" value="${esc((t.school || '').split(' · ')[0] || '')}" />
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
+              <div>
+                <label style="font-size:11.5px;font-weight:400;color:var(--muted);">학년</label>
+                <select id="signup-grade" class="select" style="margin-top:4px;font-size:12px;">
+                  ${['1','2','3','4','5','6'].map(g => `<option value="${g}" ${String((state.schoolConfig && state.schoolConfig.grade) || '1')===g?'selected':''}>${g}학년</option>`).join('')}
+                  <option value="전담" ${String((state.schoolConfig && state.schoolConfig.grade) || '')==='전담'?'selected':''}>교과 전담</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:11.5px;font-weight:400;color:var(--muted);">반</label>
+                <select id="signup-room" class="select" style="margin-top:4px;font-size:12px;">
+                  ${Array.from({length: 15}, (_, i) => String(i + 1)).map(r => `<option value="${r}" ${String((state.schoolConfig && state.schoolConfig.room) || '1')===r?'selected':''}>${r}반</option>`).join('')}
+                  <option value="전담" ${String((state.schoolConfig && state.schoolConfig.room) || '')==='전담'?'selected':''}>해당 없음</option>
+                </select>
+              </div>
+            </div>
+            <label style="font-size:11.5px;font-weight:400;color:var(--muted);">선생님 성함</label>
+            <input id="signup-name" class="input" style="margin:4px 0 8px;" placeholder="예: 김하윤 선생님" value="${esc(t.name)}" />
+            <label style="font-size:11.5px;font-weight:400;color:var(--muted);">아이디 (이메일)</label>
+            <input id="signup-id" class="input" style="margin:4px 0 8px;" placeholder="로그인에 쓸 아이디 또는 이메일" value="${esc(acc.id || '')}" />
+            <label style="font-size:11.5px;font-weight:400;color:var(--muted);">비밀번호</label>
+            <input id="signup-pin" type="password" class="input" style="margin:4px 0 14px;" placeholder="6자 이상 입력" />
+            <button type="button" class="btn" id="btn-do-signup" style="width:100%;padding:11px;font-size:13px;font-weight:500;background:#e6e8f5;color:#111827;border:1px solid #cfd4eb;">
+              가입 완료하고 시작하기
+            </button>
+            <div style="text-align:center;margin-top:12px;font-size:11.5px;color:var(--muted);">
+              이미 계정이 있으신가요?
+              <button type="button" id="btn-go-login" style="border:none;background:transparent;color:#111827;font-weight:500;cursor:pointer;text-decoration:underline;margin-left:4px;">로그인</button>
+            </div>
+          </div>
+        `;
 
         authView.innerHTML = `
           <div class="login-layer ${isSplash ? '' : 'fade-in'}" id="login-layer">
-            <div class="login-card">
-              <div style="font-size:18px;font-weight:800;color:var(--accent);margin-bottom:4px;display:flex;align-items:center;gap:7px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span>디지털 교무수첩 로그인</span></div>
-              <div style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">
-                교무수첩에 접속할 선생님 정보를 입력해 주세요.
+            ${isSignup ? signupCardHtml : loginCardHtml}
+            ${isSignup ? '' : `
+              <div class="login-turtle-stage">
+                <div class="login-turtle-anchor">
+                  <div class="cute-finger-bubble">${esc(currentLoginQuote || pickEduQuote())}</div>
+                  <img src="${TURTLE_IMG_URI}" alt="선도부 거북이" class="login-turtle-img" />
+                </div>
               </div>
-              <label style="font-size:12px;font-weight:700;color:var(--muted);">소속 학교 / 담당 반</label>
-              <input id="login-school" class="input" style="margin:4px 0 9px;" placeholder="예: OO중학교 · 2학년 3반" value="${esc(t.school)}" />
-              <label style="font-size:12px;font-weight:700;color:var(--muted);">선생님 성함</label>
-              <input id="login-name" class="input" style="margin:4px 0 9px;" placeholder="예: 김하윤 선생님" value="${esc(t.name)}" />
-              <label style="font-size:12px;font-weight:700;color:var(--muted);">간편 비밀번호</label>
-              <input id="login-pin" type="password" class="input" style="margin:4px 0 14px;" placeholder="비밀번호 또는 숫자 4자리 입력" value="1234" />
-              <button type="button" class="btn" id="btn-do-login" style="width:100%;padding:12px;font-size:15px;background:#f3f4f6;color:#111827;border:1px solid #d1d5db;">
-                교무수첩 열기
-              </button>
-            </div>
-
-            <div class="login-turtle-stage">
-              <div class="login-turtle-anchor">
-                <div class="cute-finger-bubble">${esc(currentLoginQuote || pickEduQuote())}</div>
-                <img src="${TURTLE_IMG_URI}" alt="선도부 거북이" class="login-turtle-img" />
-              </div>
-            </div>
+            `}
           </div>
 
           ${isSplash ? `
@@ -3223,15 +4722,231 @@
           ` : ''}
         `;
 
-        document.getElementById('btn-do-login').onclick = () => {
-          const school = document.getElementById('login-school').value.trim() || 'OO학교';
-          const name = document.getElementById('login-name').value.trim() || '선생님';
-          const pin = document.getElementById('login-pin').value.trim();
-          if (!pin) return showToast('간편 비밀번호를 입력해 주세요.');
-          state.teacher = { school, name };
-          saveState(); authStep = 'main'; render();
-          showToast(`${name}, 환영합니다!`);
+        if (!isSignup) {
+          document.getElementById('btn-go-signup').onclick = () => { authMode = 'signup'; authStep = 'login'; render(); };
+          document.getElementById('btn-guest-try').onclick = () => {
+            if (!state.teacher || !state.teacher.name) state.teacher = { school: 'OO학교 · 체험 모드', name: '체험 선생님' };
+            state.autoLoggedIn = false;
+            saveState(); authStep = 'main'; render();
+            showToast('체험 모드로 시작합니다.');
+          };
+          document.getElementById('btn-do-login').onclick = () => {
+            const id = document.getElementById('login-id').value.trim();
+            const pin = document.getElementById('login-pin').value.trim();
+            if (!id || !pin) return showToast('아이디와 비밀번호를 입력해 주세요.');
+            if (state.account && state.account.id && state.account.password) {
+              if (id !== state.account.id || pin !== state.account.password) {
+                return showToast('아이디 또는 비밀번호가 일치하지 않습니다.');
+              }
+            } else {
+              state.account = { id, password: pin };
+            }
+            state.autoLoggedIn = true;
+            saveState(); authStep = 'main'; render();
+            showToast(`${(state.teacher && state.teacher.name) || '선생님'}, 환영합니다!`);
+          };
+        } else {
+          document.getElementById('btn-go-login').onclick = () => { authMode = 'login'; authStep = 'login'; render(); };
+          let loginSchoolCache = [];
+          const lvlToNeis = { '초': '초등학교', '중': '중학교', '고': '고등학교' };
+          const REGION_DISTRICTS = {
+          B10: ['강남구','강동구','강북구','강서구','관악구','광진구','구로구','금천구','노원구','도봉구','동대문구','동작구','마포구','서대문구','서초구','성동구','성북구','송파구','양천구','영등포구','용산구','은평구','종로구','중구','중랑구'],
+          C10: ['강서구','금정구','기장군','남구','동구','동래구','부산진구','북구','사상구','사하구','서구','수영구','연제구','영도구','중구','해운대구'],
+          D10: ['군위군','남구','달서구','달성군','동구','북구','서구','수성구','중구'],
+          E10: ['강화군','계양구','남동구','동구','미추홀구','부평구','서구','연수구','옹진군','중구'],
+          F10: ['광산구','남구','동구','북구','서구'],
+          G10: ['대덕구','동구','서구','유성구','중구'],
+          H10: ['남구','동구','북구','울주군','중구'],
+          I10: ['세종시'],
+          J10: ['가평군','고양시','과천시','광명시','광주시','구리시','군포시','김포시','남양주시','동두천시','부천시','성남시','수원시','시흥시','안산시','안성시','안양시','양주시','양평군','여주시','연천군','오산시','용인시','의왕시','의정부시','이천시','파주시','평택시','포천시','하남시','화성시'],
+          K10: ['강릉시','고성군','동해시','삼척시','속초시','양구군','양양군','영월군','원주시','인제군','정선군','철원군','춘천시','태백시','평창군','홍천군','화천군','횡성군'],
+          M10: ['괴산군','단양군','보은군','영동군','옥천군','음성군','제천시','증평군','진천군','청주시','충주시'],
+          N10: ['계룡시','공주시','금산군','논산시','당진시','보령시','부여군','서산시','서천군','아산시','예산군','천안시','청양군','태안군','홍성군'],
+          P10: ['고창군','군산시','김제시','남원시','무주군','부안군','순창군','완주군','익산시','임실군','장수군','전주시','정읍시','진안군'],
+          Q10: ['강진군','고흥군','곡성군','광양시','구례군','나주시','담양군','목포시','무안군','보성군','순천시','신안군','여수시','영광군','영암군','완도군','장성군','장흥군','진도군','함평군','해남군','화순군'],
+          R10: ['경산시','경주시','고령군','구미시','김천시','문경시','봉화군','상주시','성주군','안동시','영덕군','영양군','영주시','영천시','예천군','울릉군','울진군','의성군','청도군','청송군','칠곡군','포항시'],
+          S10: ['거제시','거창군','고성군','김해시','남해군','밀양시','사천시','산청군','양산시','의령군','진주시','창녕군','창원시','통영시','하동군','함안군','함양군','합천군'],
+          T10: ['서귀포시','제주시']
         };
+          const regSel = document.getElementById('login-region-sel');
+          const guSel = document.getElementById('login-gu-sel');
+          const pickerWrap = document.getElementById('login-school-picker');
+          const listEl = document.getElementById('login-school-list');
+          const filterEl = document.getElementById('login-school-filter');
+          const badgeEl = document.getElementById('login-neis-badge');
+          const schoolInp = document.getElementById('signup-school');
+          const keyWrap = document.getElementById('login-neis-key-wrap');
+          const keyToggle = document.getElementById('btn-login-key-toggle');
+          const keySave = document.getElementById('btn-login-key-save');
+
+          if (keyToggle) keyToggle.onclick = () => { keyWrap.style.display = keyWrap.style.display === 'none' ? 'block' : 'none'; };
+          if (keySave) keySave.onclick = () => {
+            const kv = document.getElementById('login-neis-key').value.trim();
+            state.neis.apiKey = kv;
+            saveState();
+            keyToggle.textContent = kv ? '인증키 저장됨' : '인증키 입력';
+            keyWrap.style.display = 'none';
+            showToast(kv ? '나이스 인증키를 저장했습니다.' : '인증키를 비웠습니다.');
+            loadLoginSchools();
+          };
+
+          const extractDistrict = (sc) => {
+            const addr = String(sc.ORG_RDNMA || '');
+            const m = addr.match(/^[가-힣]+(?:특별시|광역시|특별자치시|특별자치도|도)\s+([가-힣]+(?:구|군|시))/);
+            if (m) return m[1];
+            const parts = addr.trim().split(/\s+/);
+            return parts.length >= 2 ? parts[1] : '';
+          };
+          const populateGuOptions = (officeCode) => {
+            if (!guSel) return;
+            const code = officeCode || (regSel && regSel.value) || state.neis.officeCode || '';
+            const prev = state.neis.district || '';
+            const set = new Set(REGION_DISTRICTS[code] || []);
+            loginSchoolCache.forEach(sc => {
+              const g = extractDistrict(sc);
+              if (g) set.add(g);
+            });
+            const list = Array.from(set).sort();
+            guSel.innerHTML = `<option value="">구·군 전체</option>` + list.map(g => `<option value="${esc(g)}" ${prev===g?'selected':''}>${esc(g)}</option>`).join('');
+            if (prev && !list.includes(prev)) { state.neis.district = ''; guSel.value = ''; }
+          };
+          const normSchool = (s) => String(s || '').toLowerCase().replace(/\s+/g, '').replace(/(초등학교|중학교|고등학교|학교|초등|초|중|고)$/g, '');
+          const makeFullSchoolName = (raw, lv) => {
+            const c = String(raw || '').trim();
+            if (!c) return '';
+            if (/(초등학교|중학교|고등학교)$/.test(c)) return c;
+            const stem = c.replace(/(초등|초|중|고)$/, '').trim();
+            const suf = lv === '초' ? '초등학교' : lv === '중' ? '중학교' : lv === '고' ? '고등학교' : '학교';
+            return stem + suf;
+          };
+          const drawLoginSchools = () => {
+            const qRaw = (filterEl.value || '').trim();
+            const q = qRaw.toLowerCase().replace(/\s+/g, '');
+            const qNorm = normSchool(qRaw);
+            const gu = (guSel && guSel.value) || '';
+            const lv = state.neis.level || '초';
+            const regText = (regSel && regSel.options[regSel.selectedIndex]) ? regSel.options[regSel.selectedIndex].text : '';
+
+            const shown = loginSchoolCache.filter(sc => {
+              if (gu && extractDistrict(sc) !== gu) return false;
+              if (!q) return true;
+              const nm = String(sc.SCHUL_NM || '').toLowerCase().replace(/\s+/g, '');
+              return nm.includes(q) || (qNorm && normSchool(nm).includes(qNorm));
+            }).slice(0, 80);
+
+            if (!shown.length) {
+              if (qRaw) {
+                const autoName = makeFullSchoolName(qRaw, lv);
+                const subLabel = [regText !== '시·도' ? regText : '', gu].filter(Boolean).join(' ') || '직접 등록';
+                listEl.innerHTML = `
+                  <button type="button" id="btn-pick-quick-school" style="border:1px solid #cfd4eb;background:#f4f5fb;border-radius:7px;padding:7px 9px;text-align:left;font-size:11.5px;color:#111827;cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
+                    <span>${esc(autoName)}</span>
+                    <span style="font-size:10px;color:#4b5563;">${esc(subLabel)} · 선택</span>
+                  </button>
+                  <div style="font-size:10.5px;color:var(--muted);padding:2px 3px;">${state.neis.apiKey ? '나이스 검색 결과가 없어 입력한 이름으로 바로 등록할 수 있습니다.' : '상단 [인증키 입력]에 무료 나이스 키를 넣으면 전체 공식 학교가 자동 검색됩니다.'}</div>
+                `;
+                const qb = document.getElementById('btn-pick-quick-school');
+                if (qb) qb.onclick = () => {
+                  schoolInp.value = autoName;
+                  state.neis.schoolName = autoName;
+                  state.neis.district = gu;
+                  badgeEl.textContent = `✓ 선택됨: ${autoName}${subLabel !== '직접 등록' ? ' (' + subLabel + ')' : ''}`;
+                  pickerWrap.style.display = 'none';
+                  saveState();
+                  showToast(`${autoName}이(가) 입력되었습니다.`);
+                };
+              } else {
+                listEl.innerHTML = `<div style="font-size:11px;color:var(--muted);padding:4px 2px;">${state.neis.apiKey ? '일치하는 학교가 없습니다.' : '학교명(예: 명호)을 입력하거나 상단 [인증키 입력]을 눌러 전체 목록을 불러오세요.'}</div>`;
+              }
+              return;
+            }
+            listEl.innerHTML = shown.map((sc, idx) => `
+              <button type="button" data-pick-lsc="${idx}" style="border:1px solid #e5e7eb;background:#ffffff;border-radius:7px;padding:6px 8px;text-align:left;font-size:11.5px;color:#111827;cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
+                <span>${esc(sc.SCHUL_NM)}</span>
+                <span style="font-size:10px;color:var(--muted);">${esc(extractDistrict(sc) || sc.ATPT_OFCDC_SC_NM || '')}</span>
+              </button>
+            `).join('');
+            listEl.querySelectorAll('[data-pick-lsc]').forEach(btn => {
+              btn.onclick = () => {
+                const sc = shown[Number(btn.dataset.pickLsc)];
+                state.neis.officeCode = sc.ATPT_OFCDC_SC_CODE;
+                state.neis.officeName = sc.ATPT_OFCDC_SC_NM || '';
+                state.neis.schoolCode = sc.SD_SCHUL_CODE;
+                state.neis.schoolName = sc.SCHUL_NM;
+                schoolInp.value = sc.SCHUL_NM;
+                badgeEl.textContent = `✓ 자동 연동됨: ${sc.SCHUL_NM} (${sc.ATPT_OFCDC_SC_CODE} · ${sc.SD_SCHUL_CODE})`;
+                pickerWrap.style.display = 'none';
+                saveState();
+                showToast(`${sc.SCHUL_NM} 교육청·학교 코드가 기기에 저장되었습니다.`);
+              };
+            });
+          };
+
+          const loadLoginSchools = async () => {
+            const office = regSel.value;
+            const lv = state.neis.level || '';
+            if (!office || !lv) return;
+            state.neis.officeCode = office;
+            saveState();
+            pickerWrap.style.display = 'block';
+            if (!state.neis.apiKey) {
+              listEl.innerHTML = '<div style="font-size:11px;color:var(--muted);padding:4px 2px;">상단 [인증키 입력]에 무료 나이스 인증키를 넣으면 지역별 학교 목록이 자동으로 뜹니다.</div>';
+              return;
+            }
+            listEl.innerHTML = '<div style="font-size:11px;color:var(--muted);padding:4px 2px;">학교 목록을 불러오는 중...</div>';
+            try {
+              const url = `https://open.neis.go.kr/hub/schoolInfo?KEY=${encodeURIComponent(state.neis.apiKey)}&Type=json&pIndex=1&pSize=500&ATPT_OFCDC_SC_CODE=${encodeURIComponent(office)}&SCHUL_KND_SC_NM=${encodeURIComponent(lvlToNeis[lv] || '')}`;
+              const r = await fetch(url);
+              const data = await r.json();
+              loginSchoolCache = (data.schoolInfo && data.schoolInfo[1] && data.schoolInfo[1].row) || [];
+              if (!loginSchoolCache.length) {
+                listEl.innerHTML = `<div style="font-size:11px;color:var(--muted);padding:4px 2px;">${esc((data.RESULT && data.RESULT.MESSAGE) || '불러온 학교가 없습니다.')}</div>`;
+                return;
+              }
+              populateGuOptions();
+              drawLoginSchools();
+            } catch (err) {
+              listEl.innerHTML = '<div style="font-size:11px;color:var(--muted);padding:4px 2px;">목록 조회 실패: 인증키 또는 네트워크를 확인해 주세요.</div>';
+            }
+          };
+
+          populateGuOptions(state.neis.officeCode);
+          if (regSel) regSel.onchange = () => { state.neis.officeCode = regSel.value; state.neis.district = ''; loginSchoolCache = []; populateGuOptions(regSel.value); saveState(); loadLoginSchools(); };
+          if (guSel) guSel.onchange = () => { state.neis.district = guSel.value; saveState(); drawLoginSchools(); };
+          if (filterEl) filterEl.oninput = () => drawLoginSchools();
+          authView.querySelectorAll('[data-login-lvl]').forEach(btn => {
+            btn.onclick = () => {
+              state.neis.level = btn.dataset.loginLvl;
+              authView.querySelectorAll('[data-login-lvl]').forEach(b => b.classList.toggle('active', b === btn));
+              saveState();
+              loadLoginSchools();
+            };
+          });
+
+          document.getElementById('btn-do-signup').onclick = () => {
+            const rawSchool = document.getElementById('signup-school').value.trim() || 'OO학교';
+            const grade = document.getElementById('signup-grade').value;
+            const room = document.getElementById('signup-room').value;
+            const classLabel = grade === '전담' ? '교과 전담' : (room === '전담' ? `${grade}학년` : `${grade}학년 ${room}반`);
+            const school = `${rawSchool} · ${classLabel}`;
+            const name = document.getElementById('signup-name').value.trim() || '선생님';
+            const id = document.getElementById('signup-id').value.trim();
+            const pin = document.getElementById('signup-pin').value.trim();
+            if (!id) return showToast('로그인에 사용할 아이디(이메일)를 입력해 주세요.');
+            if (pin.length < 4) return showToast('비밀번호를 4자 이상 입력해 주세요.');
+            if (!state.schoolConfig) state.schoolConfig = { year: '2026', grade: '1', room: '1', maxPeriod: '6' };
+            state.schoolConfig.grade = grade === '전담' ? '' : grade;
+            state.schoolConfig.room = room === '전담' ? '' : room;
+            state.teacher = { school, name };
+            state.account = { id, password: pin };
+            state.autoLoggedIn = true;
+            saveState();
+            authMode = 'login';
+            authStep = 'main';
+            render();
+            showToast(`${name}, 가입이 완료되었습니다! 다음부터 자동 로그인됩니다.`);
+          };
+        }
 
         if (isSplash) {
           const startOverlap = () => {
@@ -3241,14 +4956,9 @@
             const lg = document.getElementById('login-layer');
             if (sp) sp.classList.add('fade-out');
             if (lg) lg.classList.add('fade-in');
-            setTimeout(() => {
-              if (authStep === 'splash') {
-                authStep = 'login';
-                if (sp && sp.parentNode) sp.parentNode.removeChild(sp);
-              }
-            }, 1050);
+            setTimeout(() => { authStep = 'login'; render(); }, 1050);
           };
-          splashTimer = setTimeout(startOverlap, 2300);
+          splashTimer = setTimeout(startOverlap, 2600);
           const spEl = document.getElementById('splash-layer');
           if (spEl) spEl.onclick = startOverlap;
         }
@@ -3272,10 +4982,89 @@
         else if (state.activeTab === 'records') renderRecordsScreen(view);
         else if (state.activeTab === 'tasks') renderTasksScreen(view);
         else if (state.activeTab === 'worklog') renderWorklogScreen(view);
+        else if (state.activeTab === 'semester') renderSemesterScreen(view);
+        else if (state.activeTab === 'ai') renderLocalAiScreen(view);
         else renderBackupScreen(view);
       }
 
+      async function autoMonthlyNeisSync() {
+        try {
+          const neis = state.neis;
+          if (!neis || neis.autoMonthlySync === false || !neis.apiKey || !neis.schoolCode) return;
+          const ym = todayStr().slice(0, 7);
+          if (neis.lastAutoSyncMonth === ym) return;
+          const [y, m] = ym.split('-').map(Number);
+          const last = new Date(y, m, 0).getDate();
+          const ymC = ym.replace('-', '');
+          const from = `${ymC}01`, to = `${ymC}${String(last).padStart(2, '0')}`;
+          const base = `KEY=${encodeURIComponent(neis.apiKey)}&Type=json&pIndex=1&pSize=200&ATPT_OFCDC_SC_CODE=${encodeURIComponent(neis.officeCode)}&SD_SCHUL_CODE=${encodeURIComponent(neis.schoolCode)}`;
+          // Meals
+          const rm = await fetch(`https://open.neis.go.kr/hub/mealServiceDietInfo?${base}&MLSV_FROM_YMD=${from}&MLSV_TO_YMD=${to}`);
+          const dm = await rm.json();
+          const mRows = (dm.mealServiceDietInfo && dm.mealServiceDietInfo[1] && dm.mealServiceDietInfo[1].row) || [];
+          if (!state.meals) state.meals = {};
+          let mc = 0;
+          mRows.forEach(item => {
+            const ymd = String(item.MLSV_YMD || '');
+            if (ymd.length !== 8) return;
+            if (item.MMEAL_SC_NM && item.MMEAL_SC_NM !== '중식' && mRows.some(x => x.MLSV_YMD === item.MLSV_YMD && x.MMEAL_SC_NM === '중식')) return;
+            const ds = `${ymd.slice(0,4)}-${ymd.slice(4,6)}-${ymd.slice(6,8)}`;
+            const cleanMenu = String(item.DDISH_NM || '').replace(/<br\s*\/?>/gi, ' · ').replace(/\([^)]*\)/g, '').replace(/\s*·\s*/g, ' · ').replace(/\s{2,}/g, ' ').trim();
+            const kcalMatch = String(item.CAL_INFO || '').match(/[\d.]+/);
+            state.meals[ds] = { menu: cleanMenu, kcal: kcalMatch ? kcalMatch[0] : '' };
+            mc++;
+          });
+          // Schedule
+          const rs = await fetch(`https://open.neis.go.kr/hub/SchoolSchedule?${base}&AA_FROM_YMD=${from}&AA_TO_YMD=${to}`);
+          const dsJson = await rs.json();
+          const sRows = (dsJson.SchoolSchedule && dsJson.SchoolSchedule[1] && dsJson.SchoolSchedule[1].row) || [];
+          if (!Array.isArray(state.calendarEvents)) state.calendarEvents = [];
+          const existing = new Set(state.calendarEvents.map(ev => `${ev.date}|${ev.title}`));
+          let sc = 0;
+          sRows.forEach(item => {
+            const ymd = String(item.AA_YMD || '');
+            const title = String(item.EVENT_NM || '').trim();
+            if (ymd.length !== 8 || !title) return;
+            const ds = `${ymd.slice(0,4)}-${ymd.slice(4,6)}-${ymd.slice(6,8)}`;
+            const key = `${ds}|${title}`;
+            if (existing.has(key)) return;
+            const kind = String(item.SBTR_DD_SC_NM || '');
+            state.calendarEvents.push({ id: 'neis_' + ymd + '_' + sc + '_' + Date.now(), date: ds, title, type: (kind.includes('공휴') || kind.includes('휴업')) ? '공휴일' : '행사', scope: '학교' });
+            existing.add(key); sc++;
+          });
+          // Timetable
+          const sn = String(neis.schoolName || '');
+          const ep = sn.includes('초등') ? 'elsTimetable' : (sn.includes('고등') || sn.includes('여고') || sn.includes('과고')) ? 'hisTimetable' : 'misTimetable';
+          const cfg = state.schoolConfig || { grade: '2', room: '3' };
+          const rt = await fetch(`https://open.neis.go.kr/hub/${ep}?${base}&GRADE=${encodeURIComponent(cfg.grade || '1')}&CLASS_NM=${encodeURIComponent(cfg.room || '1')}&TI_FROM_YMD=${from}&TI_TO_YMD=${to}`);
+          const dtJson = await rt.json();
+          const tRows = (dtJson[ep] && dtJson[ep][1] && dtJson[ep][1].row) || [];
+          if (!state.timetable) state.timetable = {};
+          const dowNames = ['일','월','화','수','목','금','토'];
+          let tc = 0;
+          tRows.forEach(item => {
+            const ymd = String(item.ALL_TI_YMD || '');
+            const p = String(item.PERIO || '').trim();
+            const subj = String(item.ITRT_CNTNT || '').replace(/^-/, '').trim();
+            if (ymd.length !== 8 || !p || !subj) return;
+            const dt = new Date(Number(ymd.slice(0,4)), Number(ymd.slice(4,6))-1, Number(ymd.slice(6,8)));
+            const dn = dowNames[dt.getDay()];
+            if (!['월','화','수','목','금'].includes(dn)) return;
+            const key = `${dn}-${p}`;
+            if (!state.timetable[key] || !state.timetable[key].subj) {
+              state.timetable[key] = { subj, cls: '', role: '교과', note: '' };
+              tc++;
+            }
+          });
+          neis.lastAutoSyncMonth = ym;
+          neis.lastSyncText = `${neis.schoolName} · ${ym} 자동 업데이트 완료 (급식 ${mc}일, 학사일정 ${sc}건, 시간표 ${tc}칸)`;
+          saveState();
+          render();
+          showToast(neis.lastSyncText);
+        } catch (e) {}
+      }
       render();
+      autoMonthlyNeisSync();
     })();
   </script>
 </body>
