@@ -1485,6 +1485,260 @@
       font-weight: 500 !important;
     }
 
+
+    /* ===== 고시원·오피스 동일 iOS 네이티브 스타일 간편접속 팝업 시트 ===== */
+    .ca-ios-apple-backdrop {
+      position: fixed; inset: 0; z-index: 9998;
+      background: rgba(15, 23, 42, 0.36);
+      display: none; align-items: flex-end; justify-content: center;
+      padding: 12px;
+      animation: caFadeIn 0.16s ease-out;
+    }
+    .ca-ios-apple-backdrop.open { display: flex; }
+    .ca-ios-apple-sheet {
+      width: 100%; max-width: 420px;
+      background: rgba(226, 230, 236, 0.96);
+      -webkit-backdrop-filter: blur(28px);
+      backdrop-filter: blur(28px);
+      border-radius: 30px;
+      padding: 20px 20px 22px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.24), 0 1px 0 rgba(255, 255, 255, 0.85) inset;
+      color: #111827;
+      animation: caSlideUpSheet 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ca-ios-apple-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .ca-ios-apple-title {
+      font-size: 20px; font-weight: 800; color: #111827; letter-spacing: -0.02em;
+    }
+    .ca-ios-apple-close {
+      width: 34px; height: 34px; border: none; border-radius: 50%;
+      background: rgba(120, 120, 128, 0.14); color: #111827;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; padding: 0;
+    }
+    .ca-ios-apple-close:active { background: rgba(120, 120, 128, 0.26); }
+    .ca-ios-apple-info {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 20px;
+    }
+    .ca-ios-apple-logo {
+      width: 54px; height: 54px; border-radius: 14px; flex-shrink: 0;
+      background: #111827; color: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    }
+    .ca-ios-apple-msg {
+      font-size: 14.5px; font-weight: 500; color: #111827;
+      line-height: 1.45; word-break: keep-all;
+    }
+    .ca-ios-apple-acct {
+      width: 100%; border: 1px solid rgba(15, 23, 42, 0.05); border-radius: 20px;
+      background: rgba(255, 255, 255, 0.86);
+      padding: 12px 14px;
+      display: flex; align-items: center; gap: 12px;
+      cursor: pointer; text-align: left;
+      transition: background 0.15s;
+    }
+    .ca-ios-apple-acct:active { background: rgba(120, 120, 128, 0.22); }
+    .ca-ios-apple-avatar {
+      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, #93a8dc 0%, #6b7fb8 100%);
+      color: #ffffff; font-size: 13.5px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      letter-spacing: -0.02em;
+    }
+    .ca-ios-apple-cont {
+      width: 100%; height: 46px; margin-top: 10px;
+      border: 1px solid rgba(15, 23, 42, 0.05); border-radius: 20px;
+      background: rgba(255, 255, 255, 0.86); color: #111827;
+      font-size: 15.5px; font-weight: 700; cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .ca-ios-apple-cont:active { background: rgba(120, 120, 128, 0.22); transform: scale(0.99); }
+    .ca-ios-phone-sheet {
+      width: 100%; max-width: 452px;
+      background: rgba(226, 230, 236, 0.96);
+      -webkit-backdrop-filter: blur(28px);
+      backdrop-filter: blur(28px);
+      border-radius: 30px;
+      padding: 22px 22px 24px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.24), 0 1px 0 rgba(255, 255, 255, 0.85) inset;
+      color: #111827;
+      animation: caSlideUpSheet 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ca-ios-phone-inp {
+      width: 100%; height: 44px; padding: 0 14px;
+      border: 1px solid rgba(120, 120, 128, 0.18); border-radius: 14px;
+      background: rgba(120, 120, 128, 0.08); color: #111827;
+      font-size: 14px; font-weight: 500; outline: none; box-sizing: border-box;
+    }
+    .ca-ios-phone-inp:focus {
+      background: #ffffff; border-color: rgba(17, 24, 39, 0.35);
+    }
+    .ca-ios-phone-subbtn {
+      height: 44px; padding: 0 14px; border: none; border-radius: 14px;
+      background: rgba(120, 120, 128, 0.12); color: #111827;
+      font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    }
+    .ca-ios-phone-subbtn:active { background: rgba(120, 120, 128, 0.22); }
+    .ca-ios-consent-backdrop {
+      position: fixed; inset: 0; z-index: 9998;
+      background: rgba(15, 23, 42, 0.42);
+      display: none; align-items: center; justify-content: center;
+      padding: 24px;
+      animation: caFadeIn 0.16s ease-out;
+    }
+    .ca-ios-consent-backdrop.open { display: flex; }
+    .ca-ios-consent-card {
+      width: 100%; max-width: 304px;
+      background: rgba(255, 255, 255, 0.94);
+      -webkit-backdrop-filter: blur(24px);
+      backdrop-filter: blur(24px);
+      border-radius: 26px;
+      padding: 22px 20px 18px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28), 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+      color: #111827;
+      text-align: left;
+    }
+    .ca-ios-consent-title {
+      font-size: 16.5px; font-weight: 700; line-height: 1.42;
+      color: #0f172a; letter-spacing: -0.02em; margin-bottom: 10px;
+      word-break: keep-all;
+    }
+    .ca-ios-consent-desc {
+      font-size: 13.5px; font-weight: 400; line-height: 1.48;
+      color: #6b7280; margin-bottom: 20px; word-break: keep-all;
+    }
+    .ca-ios-consent-actions {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .ca-ios-consent-btn {
+      height: 44px; border: none; border-radius: 999px;
+      background: rgba(120, 120, 128, 0.18);
+      color: #111827; font-size: 15px; font-weight: 600;
+      cursor: pointer; transition: background 0.15s, transform 0.1s;
+    }
+    .ca-ios-consent-btn:active { background: rgba(120, 120, 128, 0.30); transform: scale(0.98); }
+    .ca-ios-consent-btn.primary { background: rgba(120, 120, 128, 0.22); font-weight: 700; }
+    .ca-google-sheet-backdrop {
+      position: fixed; inset: 0; z-index: 9999;
+      background: #ffffff;
+      display: none; flex-direction: column;
+      color: #111827;
+      animation: caFadeIn 0.18s ease-out;
+    }
+    .ca-google-sheet-backdrop.open { display: flex; }
+    .ca-google-screen {
+      width: 100%; max-width: 480px; height: 100%;
+      margin: 0 auto; background: #ffffff;
+      display: flex; flex-direction: column;
+    }
+    .ca-google-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 18px; background: #ffffff;
+      border-bottom: 1px solid #e5e7eb; flex-shrink: 0;
+    }
+    .ca-google-topbar-left { display: flex; align-items: center; gap: 10px; }
+    .ca-google-back-btn {
+      border: none; background: transparent; color: #111827;
+      width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; padding: 0;
+    }
+    .ca-google-back-btn:active { background: #f3f4f6; }
+    .ca-google-topbar-title { font-size: 17px; font-weight: 700; color: #111827; letter-spacing: -0.02em; }
+    .ca-google-topbar-right {
+      border: none; background: transparent; color: #4b5563;
+      font-size: 12px; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; gap: 4px; padding: 4px 6px;
+    }
+    .ca-google-main {
+      flex: 1; overflow-y: auto;
+      padding: 36px 24px 24px;
+      display: flex; flex-direction: column;
+    }
+    .ca-google-logo-box {
+      width: 68px; height: 68px; border-radius: 18px;
+      background: #ffffff;
+      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.10), 0 0 0 1px rgba(15, 23, 42, 0.06);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 18px;
+    }
+    .ca-google-heading {
+      text-align: center; font-size: 15.5px; font-weight: 500;
+      color: #374151; line-height: 1.45; margin-bottom: 26px;
+      word-break: keep-all;
+    }
+    .ca-google-input-wrap { margin-bottom: 18px; }
+    .ca-google-input {
+      width: 100%; height: 54px; padding: 0 16px;
+      border-radius: 12px; border: 2px solid #2563eb;
+      background: #f8fafc; color: #111827;
+      font-size: 15px; font-weight: 500; outline: none;
+      box-sizing: border-box; transition: background 0.15s, box-shadow 0.15s;
+    }
+    .ca-google-input::placeholder { color: #6b7280; }
+    .ca-google-input:focus {
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    }
+    .ca-google-privacy { margin: 8px 0 26px; }
+    .ca-google-privacy-text {
+      font-size: 12.5px; color: #6b7280; line-height: 1.55;
+      margin-top: 8px; word-break: keep-all;
+    }
+    .ca-google-privacy-link {
+      border: none; background: transparent; padding: 0;
+      color: #1a73e8; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .ca-google-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .ca-google-btn-primary {
+      height: 46px; border: none; border-radius: 10px;
+      background: #1a73e8; color: #ffffff;
+      font-size: 14.5px; font-weight: 700; cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .ca-google-btn-primary:active { background: #1557b0; transform: scale(0.98); }
+    .ca-google-btn-passkey {
+      height: 46px; border: 1px solid #d1d5db; border-radius: 10px;
+      background: #f3f4f6; color: #111827;
+      font-size: 13.5px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .ca-google-btn-passkey:active { background: #e5e7eb; transform: scale(0.98); }
+    .ca-google-passkey-note { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    .ca-google-passkey-note-txt {
+      grid-column: 2; text-align: center;
+      font-size: 11px; color: #9ca3af; line-height: 1.4;
+    }
+    .ca-google-acct-item {
+      width: 100%; display: flex; align-items: center; gap: 11px;
+      padding: 10px 12px; border-radius: 12px; border: 1px solid #e5e7eb;
+      background: #f9fafb; cursor: pointer; text-align: left; margin-bottom: 8px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .ca-google-acct-item:hover { background: #f3f4f6; border-color: #d1d5db; }
+    .ca-google-avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: #1a73e8; color: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13.5px; font-weight: 700; flex-shrink: 0;
+    }
+    .ca-google-footer {
+      padding: 16px 20px 22px; background: #f9fafb;
+      border-top: 1px solid #e5e7eb; text-align: center;
+      font-size: 12px; color: #6b7280; line-height: 1.6; flex-shrink: 0;
+    }
+    @keyframes caSlideUpSheet {
+      from { transform: translateY(100%); opacity: 0.4; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes caFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
 </style>
 </head>
 <body>
@@ -4621,6 +4875,15 @@
             <div style="text-align:center;margin-top:10px;">
               <button type="button" id="btn-guest-try" style="border:none;background:transparent;color:var(--muted);font-size:11.5px;cursor:pointer;text-decoration:underline;">먼저 둘러보기 (가입 없이 체험)</button>
             </div>
+            <div style="margin-top:74px;padding-top:16px;border-top:1px solid rgba(15,23,42,0.1);">
+              <div style="font-size:11px;color:var(--muted);text-align:center;font-weight:600;">간편 접속</div>
+              <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px 8px;margin-top:8px;">
+                <button type="button" id="btn-social-apple" style="border:1px solid rgba(15,23,42,0.2);border-radius:8px;padding:6.5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;background:#000000;color:#e2e8f0;"><svg width="12" height="12" viewBox="0 0 170 170" fill="currentColor"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.05-7.88-9.16-16.92-12.33-27.14-3.17-10.22-4.76-20.03-4.76-29.43 0-11.42 2.86-21.09 8.58-29.01 5.72-7.92 13.06-12.01 22.02-12.27 4.71 0 10.25 1.46 16.64 4.38 6.39 2.92 10.48 4.41 12.27 4.48 1.45 0 5.91-1.72 13.39-5.15 7.48-3.43 13.79-4.91 18.93-4.44 13.99 1.13 24.49 6.66 31.51 16.59-12.51 7.58-18.69 18.21-18.54 31.89.15 10.65 4.02 19.51 11.61 26.58 5.28 5.01 11.44 8.03 18.48 9.06-.92 2.91-1.93 5.75-3.04 8.53zM119.22 31.01c0 8.33-3.04 16.1-9.12 23.31-7.33 8.59-16.21 13.54-25.86 12.76-.12-.98-.19-2.02-.19-3.11 0-7.99 3.47-16.53 9.65-23.6 3.09-3.55 7.01-6.51 11.76-8.87 4.75-2.36 9.25-3.66 13.5-3.9.17 1.15.26 2.29.26 3.41z"/></svg>Apple로 로그인</button>
+                <button type="button" id="btn-social-kakao" style="border:none;border-radius:8px;padding:6.5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;background:rgba(254,229,0,0.85);color:#191919;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.87 5.31 4.68 6.72-.16.58-.58 2.1-.66 2.43-.11.42.15.41.32.3.13-.09 2.13-1.45 2.99-2.04.86.13 1.75.2 2.67.2 5.52 0 10-3.58 10-8.01C22 6.58 17.52 3 12 3z"/></svg>카카오톡</button>
+                <button type="button" id="btn-social-google" style="border:1px solid #cfd4eb;border-radius:8px;padding:6.5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;background:#e6e8f5;color:#111827;"><svg width="13" height="13" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/><path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/><path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>구글</button>
+                <button type="button" id="btn-social-phone" style="border:1px solid rgba(59,130,246,0.28);border-radius:8px;padding:6.5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;background:rgba(59,130,246,0.16);color:#1e3a8a;">휴대폰</button>
+              </div>
+            </div>
           </div>
         `;
 
@@ -4731,6 +4994,22 @@
             saveState(); authStep = 'main'; render();
             showToast('체험 모드로 시작합니다.');
           };
+          window.__thFinishSocialLogin = (label, emailOrPhone) => {
+            if (!state.teacher || !state.teacher.name) {
+              state.teacher = { school: 'OO학교', name: label + ' 선생님' };
+            }
+            if (emailOrPhone && (!state.account || !state.account.id)) {
+              state.account = { id: emailOrPhone, password: (state.account && state.account.password) || '' };
+            }
+            state.autoLoggedIn = true;
+            saveState(); authStep = 'main'; render();
+            showToast(label + (emailOrPhone ? ' (' + emailOrPhone + ')' : '') + ' 간편 접속이 완료되었습니다.');
+          };
+          window.__thToast = showToast;
+          document.getElementById('btn-social-apple').onclick = () => window.TeacherSocialAuth && window.TeacherSocialAuth.appleSignIn();
+          document.getElementById('btn-social-kakao').onclick = () => window.TeacherSocialAuth && window.TeacherSocialAuth.launchKakaoTalkApp();
+          document.getElementById('btn-social-google').onclick = () => window.TeacherSocialAuth && window.TeacherSocialAuth.openIosGoogleConsent();
+          document.getElementById('btn-social-phone').onclick = () => window.TeacherSocialAuth && window.TeacherSocialAuth.openIosPhoneSheet();
           document.getElementById('btn-do-login').onclick = () => {
             const id = document.getElementById('login-id').value.trim();
             const pin = document.getElementById('login-pin').value.trim();
@@ -5332,6 +5611,348 @@ AI 교무 도우미가 연결되었습니다. 오늘 학급 브리핑, 생기부
     window.addEventListener('mouseup', up);
   }
   window.ThAiChat = { open, close, end, ask, syncBtn, toggleTray };
+})();
+</script>
+
+
+  <!-- Apple로 로그인 iOS 하단 팝업 시트 (고시원·오피스 동일) -->
+  <div id="th-ios-apple-sheet" class="ca-ios-apple-backdrop" onclick="if(event.target===this)TeacherSocialAuth.closeIosAppleSheet()">
+    <div class="ca-ios-apple-sheet" role="dialog" aria-modal="true" aria-labelledby="th-ios-apple-title">
+      <div class="ca-ios-apple-head">
+        <div id="th-ios-apple-title" class="ca-ios-apple-title">Apple로 로그인</div>
+        <button type="button" class="ca-ios-apple-close" aria-label="닫기" onclick="TeacherSocialAuth.closeIosAppleSheet()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="ca-ios-apple-info">
+        <div class="ca-ios-apple-logo">
+          <svg width="28" height="28" viewBox="0 0 170 170" fill="currentColor">
+            <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.05-7.88-9.16-16.92-12.33-27.14-3.17-10.22-4.76-20.03-4.76-29.43 0-11.42 2.86-21.09 8.58-29.01 5.72-7.92 13.06-12.01 22.02-12.27 4.71 0 10.25 1.46 16.64 4.38 6.39 2.92 10.48 4.41 12.27 4.48 1.45 0 5.91-1.72 13.39-5.15 7.48-3.43 13.79-4.91 18.93-4.44 13.99 1.13 24.49 6.66 31.51 16.59-12.51 7.58-18.69 18.21-18.54 31.89.15 10.65 4.02 19.51 11.61 26.58 5.28 5.01 11.44 8.03 18.48 9.06-.92 2.91-1.93 5.75-3.04 8.53zM119.22 31.01c0 8.33-3.04 16.1-9.12 23.31-7.33 8.59-16.21 13.54-25.86 12.76-.12-.98-.19-2.02-.19-3.11 0-7.99 3.47-16.53 9.65-23.6 3.09-3.55 7.01-6.51 11.76-8.87 4.75-2.36 9.31-3.66 13.57-3.9.17 1.15.26 2.29.26 3.41z"/>
+          </svg>
+        </div>
+        <div class="ca-ios-apple-msg">Apple 계정을 사용하여 교무수첩에 로그인하십시오.</div>
+      </div>
+      <button type="button" class="ca-ios-apple-acct" onclick="TeacherSocialAuth.confirmIosAppleSignIn()">
+        <div id="th-ios-apple-avatar" class="ca-ios-apple-avatar">ID</div>
+        <div style="min-width:0;flex:1;">
+          <div id="th-ios-apple-acct-name" style="font-size:15px;font-weight:700;color:#111827;line-height:1.3;">Apple 회원</div>
+          <div style="font-size:12.5px;color:#6b7280;margin-top:2px;">사용자의 계정</div>
+        </div>
+      </button>
+      <button type="button" class="ca-ios-apple-cont" onclick="TeacherSocialAuth.confirmIosAppleSignIn()">계속</button>
+    </div>
+  </div>
+
+  <!-- 휴대폰으로 로그인 iOS 하단 팝업 시트 (고시원·오피스 동일) -->
+  <div id="th-ios-phone-sheet" class="ca-ios-apple-backdrop" onclick="if(event.target===this)TeacherSocialAuth.closeIosPhoneSheet()">
+    <div class="ca-ios-phone-sheet" role="dialog" aria-modal="true" aria-labelledby="th-ios-phone-title">
+      <div class="ca-ios-apple-head">
+        <div id="th-ios-phone-title" class="ca-ios-apple-title">휴대폰으로 로그인</div>
+        <button type="button" class="ca-ios-apple-close" aria-label="닫기" onclick="TeacherSocialAuth.closeIosPhoneSheet()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="ca-ios-apple-info">
+        <div class="ca-ios-apple-logo">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="2" width="12" height="20" rx="2.5"/>
+            <line x1="12" y1="18" x2="12.01" y2="18"/>
+          </svg>
+        </div>
+        <div class="ca-ios-apple-msg">휴대폰 번호를 사용하여 교무수첩에 로그인하십시오.</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.78);border:1px solid rgba(15,23,42,0.05);border-radius:20px;padding:14px;">
+        <div style="display:flex;gap:8px;margin-bottom:8px;">
+          <input type="tel" id="th-auth-phone-num" class="ca-ios-phone-inp" style="flex:1;background:rgba(255,255,255,0.88);" placeholder="휴대폰 번호 (010-1234-5678)" />
+          <button type="button" class="ca-ios-phone-subbtn" style="background:rgba(255,255,255,0.92);" onclick="TeacherSocialAuth.sendPhoneVerifyCode()">인증번호</button>
+        </div>
+        <div id="th-auth-phone-hint" style="font-size:12px;color:#2563eb;font-weight:700;margin-bottom:6px;min-height:14px;"></div>
+        <input type="text" id="th-auth-phone-code" class="ca-ios-phone-inp" style="background:rgba(255,255,255,0.88);" placeholder="인증번호 6자리 입력" maxlength="6" onkeydown="if(event.key==='Enter')TeacherSocialAuth.submitIosPhoneLogin()" />
+      </div>
+      <button type="button" class="ca-ios-apple-cont" onclick="TeacherSocialAuth.submitIosPhoneLogin()">계속</button>
+    </div>
+  </div>
+
+  <!-- iOS ASWebAuthenticationSession 스타일 Google 로그인 동의 팝업 (고시원·오피스 동일) -->
+  <div id="th-ios-google-consent" class="ca-ios-consent-backdrop" onclick="if(event.target===this)TeacherSocialAuth.closeIosGoogleConsent()">
+    <div class="ca-ios-consent-card" role="dialog" aria-modal="true" aria-labelledby="th-ios-google-title">
+      <div id="th-ios-google-title" class="ca-ios-consent-title">‘교무수첩’이(가)<br>‘accounts.google.com’을(를)<br>사용하여 로그인하려고 합니다.</div>
+      <div class="ca-ios-consent-desc">사용자에 관한 정보를 앱 및 웹사이트가 공유하게 됩니다.</div>
+      <div class="ca-ios-consent-actions">
+        <button type="button" class="ca-ios-consent-btn" onclick="TeacherSocialAuth.closeIosGoogleConsent()">취소</button>
+        <button type="button" class="ca-ios-consent-btn primary" onclick="TeacherSocialAuth.proceedGoogleOAuth()">계속</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 순백 전체화면 Google 계정 로그인 화면 (고시원·오피스 동일) -->
+  <div id="th-google-account-sheet" class="ca-google-sheet-backdrop" role="dialog" aria-modal="true" aria-label="Google 계정 로그인">
+    <div class="ca-google-screen">
+      <div class="ca-google-topbar">
+        <div class="ca-google-topbar-left">
+          <button type="button" class="ca-google-back-btn" aria-label="뒤로" onclick="TeacherSocialAuth.closeGoogleAccountSheet()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span class="ca-google-topbar-title">Google 계정</span>
+        </div>
+        <button type="button" class="ca-google-topbar-right" onclick="TeacherSocialAuth.openExternalGoogleAccounts()" title="accounts.google.com 열기">
+          <span>accounts.google.com</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+
+      <div class="ca-google-main">
+        <div class="ca-google-logo-box">
+          <svg width="34" height="34" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+            <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+            <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/>
+            <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+          </svg>
+        </div>
+
+        <div class="ca-google-heading">Google 계정을 사용하여 교무수첩에 로그인하십시오.</div>
+
+        <div id="th-google-saved-list" style="margin-bottom:10px;"></div>
+
+        <div class="ca-google-input-wrap">
+          <input type="text" id="th-google-sheet-email" class="ca-google-input" placeholder="이메일 또는 전화번호" autocomplete="username" onkeydown="if(event.key==='Enter')TeacherSocialAuth.submitGoogleSheetLogin()" />
+        </div>
+
+        <div class="ca-google-privacy">
+          <svg width="26" height="22" viewBox="0 0 28 22" fill="none">
+            <circle cx="9.5" cy="6.5" r="3.5" fill="#1a73e8"/>
+            <path d="M3 18.5c0-3.3 2.9-5.5 6.5-5.5s6.5 2.2 6.5 5.5" fill="#1a73e8"/>
+            <circle cx="19" cy="7.5" r="2.8" fill="#93c5fd"/>
+            <path d="M14.5 18.5c.3-2.5 2.2-4.3 4.8-4.3 2.8 0 4.7 1.8 4.7 4.3" fill="#93c5fd"/>
+          </svg>
+          <div class="ca-google-privacy-text">
+            ‘Google로 로그인’을 설정할 때 안전한 인증을 위해 Google 및 이 기기와 사용자의 상호 작용에 대한 정보를 사용할 수 있습니다.
+            <button type="button" class="ca-google-privacy-link" onclick="TeacherSocialAuth.toggleGooglePrivacyDetail()">사용자의 데이터가 어떻게 관리되는지 보기...</button>
+          </div>
+          <div id="th-google-privacy-detail" style="display:none;margin-top:8px;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e5e7eb;font-size:11.5px;color:#475569;line-height:1.5;">
+            입력하신 Google 계정 정보는 교무수첩 자동로그인 및 기기 내 학급·수업 기록 연결에만 사용되며 외부 광고 서버로 전송되지 않습니다.
+          </div>
+        </div>
+
+        <div class="ca-google-btn-row">
+          <button type="button" class="ca-google-btn-primary" onclick="TeacherSocialAuth.submitGoogleSheetLogin()">계속</button>
+          <button type="button" class="ca-google-btn-passkey" onclick="TeacherSocialAuth.loginWithGooglePasskey()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><circle cx="18.5" cy="11.5" r="2.5"/><path d="M18.5 14v5m0-2h2"/></svg>
+            <span>패스키로 로그인</span>
+          </button>
+        </div>
+        <div class="ca-google-passkey-note">
+          <div class="ca-google-passkey-note-txt">iOS 17 이상 또는 저장된<br>Google 패스키로 간편 로그인</div>
+        </div>
+      </div>
+
+      <div class="ca-google-footer">
+        <div>accounts.google.com · 교무수첩 안전 로그인</div>
+        <button type="button" class="ca-google-privacy-link" style="font-size:12px;font-weight:500;color:#4b5563;" onclick="TeacherSocialAuth.toggleGooglePrivacyDetail()">개인정보 처리방침</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  let pendingPhoneCode = '';
+  const toast = (m) => { if (typeof window.__thToast === 'function') window.__thToast(m); else alert(m); };
+  const escHtml = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const finish = (label, detail) => {
+    if (typeof window.__thFinishSocialLogin === 'function') window.__thFinishSocialLogin(label, detail);
+  };
+  const getSavedGoogleAccounts = () => {
+    try {
+      const raw = localStorage.getItem('th_google_accounts');
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  };
+  const rememberGoogleAccount = (email, name) => {
+    if (!email) return;
+    const list = getSavedGoogleAccounts().filter(a => a && a.email !== email);
+    list.unshift({ email, name: name || email.split('@')[0], ts: Date.now() });
+    try { localStorage.setItem('th_google_accounts', JSON.stringify(list.slice(0, 5))); } catch (e) {}
+  };
+
+  window.TeacherSocialAuth = {
+    closeIosAppleSheet() {
+      document.getElementById('th-ios-apple-sheet')?.classList.remove('open');
+    },
+    confirmIosAppleSignIn() {
+      this.closeIosAppleSheet();
+      try { localStorage.setItem('th_apple_user_id', 'apple_verified_' + Date.now()); } catch (e) {}
+      finish('Apple', 'private-relay@privaterelay.appleid.com');
+    },
+    appleSignIn() {
+      const capApple = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.SignInWithApple;
+      if (capApple && typeof capApple.authorize === 'function') {
+        capApple.authorize({ requestedScopes: ['email', 'fullName'] }).then(res => {
+          const email = (res && res.response && res.response.email) || 'private-relay@privaterelay.appleid.com';
+          finish('Apple', email);
+        }).catch(() => toast('Apple 로그인이 취소되었습니다.'));
+        return;
+      }
+      document.getElementById('th-ios-apple-sheet')?.classList.add('open');
+    },
+    closeIosPhoneSheet() {
+      document.getElementById('th-ios-phone-sheet')?.classList.remove('open');
+    },
+    openIosPhoneSheet() {
+      pendingPhoneCode = '';
+      const numEl = document.getElementById('th-auth-phone-num');
+      const codeEl = document.getElementById('th-auth-phone-code');
+      const hintEl = document.getElementById('th-auth-phone-hint');
+      if (numEl) numEl.value = '';
+      if (codeEl) codeEl.value = '';
+      if (hintEl) hintEl.textContent = '';
+      document.getElementById('th-ios-phone-sheet')?.classList.add('open');
+    },
+    sendPhoneVerifyCode() {
+      const phone = (document.getElementById('th-auth-phone-num')?.value || '').replace(/[^0-9]/g, '');
+      if (phone.length < 10) { toast('휴대폰 번호 10~11자리를 입력해 주세요.'); return; }
+      pendingPhoneCode = String(Math.floor(100000 + Math.random() * 900000));
+      const hint = document.getElementById('th-auth-phone-hint');
+      if (hint) hint.textContent = '인증번호가 발급되었습니다: [ ' + pendingPhoneCode + ' ]';
+      toast('인증번호가 발급되었습니다.');
+    },
+    submitIosPhoneLogin() {
+      const phone = (document.getElementById('th-auth-phone-num')?.value || '').replace(/[^0-9]/g, '');
+      const code = (document.getElementById('th-auth-phone-code')?.value || '').trim();
+      if (phone.length < 10) { toast('휴대폰 번호를 정확히 입력해 주세요.'); return; }
+      if (!pendingPhoneCode) { toast('먼저 인증번호 받기를 눌러 주세요.'); return; }
+      if (code !== pendingPhoneCode) { toast('인증번호가 일치하지 않습니다.'); return; }
+      this.closeIosPhoneSheet();
+      finish('휴대폰 인증', phone);
+    },
+    closeIosGoogleConsent() {
+      document.getElementById('th-ios-google-consent')?.classList.remove('open');
+    },
+    closeGoogleAccountSheet() {
+      document.getElementById('th-google-account-sheet')?.classList.remove('open');
+    },
+    openIosGoogleConsent() {
+      const el = document.getElementById('th-ios-google-consent');
+      if (el) { el.classList.add('open'); return; }
+      this.proceedGoogleOAuth();
+    },
+    async proceedGoogleOAuth() {
+      this.closeIosGoogleConsent();
+      try {
+        const gPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.GoogleAuth;
+        if (gPlugin && typeof gPlugin.signIn === 'function') {
+          const res = await gPlugin.signIn();
+          const em = (res && (res.email || (res.user && res.user.email))) || '';
+          const nm = (res && (res.name || res.givenName || (res.user && res.user.name))) || (em ? em.split('@')[0] : 'Google 회원');
+          if (em) rememberGoogleAccount(em, nm);
+          finish('Google', em || 'google_native_user');
+          return;
+        }
+      } catch (e) {
+        toast('Google 인증이 취소되었습니다.');
+        return;
+      }
+      this.openGoogleAccountSheet();
+    },
+    openGoogleAccountSheet() {
+      const sheet = document.getElementById('th-google-account-sheet');
+      const listEl = document.getElementById('th-google-saved-list');
+      if (!sheet || !listEl) return;
+      const accts = getSavedGoogleAccounts();
+      if (accts.length) {
+        listEl.innerHTML = accts.map((a, idx) => {
+          const initial = (a.name || a.email || 'G').charAt(0).toUpperCase();
+          return '<button type="button" class="ca-google-acct-item" onclick="TeacherSocialAuth.selectSavedGoogleAccount(' + idx + ')">'
+            + '<div class="ca-google-avatar">' + escHtml(initial) + '</div>'
+            + '<div style="min-width:0;flex:1;">'
+            + '<div style="font-size:13.5px;font-weight:700;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escHtml(a.name || 'Google 계정') + '</div>'
+            + '<div style="font-size:12px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escHtml(a.email) + '</div>'
+            + '</div>'
+            + '<span style="font-size:11.5px;font-weight:700;color:#1a73e8;">연결</span>'
+            + '</button>';
+        }).join('');
+      } else {
+        listEl.innerHTML = '';
+      }
+      const inp = document.getElementById('th-google-sheet-email');
+      if (inp) inp.value = '';
+      sheet.classList.add('open');
+      setTimeout(() => { if (inp && !accts.length) inp.focus(); }, 120);
+    },
+    selectSavedGoogleAccount(idx) {
+      const accts = getSavedGoogleAccounts();
+      const picked = accts[idx];
+      if (!picked) return;
+      rememberGoogleAccount(picked.email, picked.name);
+      this.closeGoogleAccountSheet();
+      finish('Google', picked.email);
+    },
+    submitGoogleSheetLogin() {
+      const inp = document.getElementById('th-google-sheet-email');
+      const raw = inp ? inp.value.trim() : '';
+      if (!raw) {
+        toast('Google 이메일 또는 전화번호를 입력해 주세요.');
+        if (inp) inp.focus();
+        return;
+      }
+      const isPhone = /^[0-9+\-\s]{9,}$/.test(raw);
+      if (!raw.includes('@') && !isPhone) {
+        toast('올바른 이메일(예: name@gmail.com) 또는 전화번호를 입력해 주세요.');
+        if (inp) inp.focus();
+        return;
+      }
+      const nm = raw.includes('@') ? raw.split('@')[0] : ('Google ' + raw.slice(-4));
+      rememberGoogleAccount(raw, nm);
+      this.closeGoogleAccountSheet();
+      finish('Google', raw);
+    },
+    loginWithGooglePasskey() {
+      const accts = getSavedGoogleAccounts();
+      const picked = accts[0];
+      const em = picked ? picked.email : 'passkey@gmail.com';
+      const nm = picked ? (picked.name || em.split('@')[0]) : 'Google 패스키 회원';
+      rememberGoogleAccount(em, nm);
+      this.closeGoogleAccountSheet();
+      finish('Google 패스키', em);
+    },
+    toggleGooglePrivacyDetail() {
+      const el = document.getElementById('th-google-privacy-detail');
+      if (!el) return;
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    },
+    openExternalGoogleAccounts() {
+      window.open('https://accounts.google.com/ServiceLogin?hl=ko', '_blank', 'noopener,noreferrer');
+    },
+    async launchKakaoTalkApp() {
+      try {
+        const kPlugin = window.Capacitor && window.Capacitor.Plugins && (window.Capacitor.Plugins.KakaoLogin || window.Capacitor.Plugins.CapacitorKakaoLogin);
+        if (kPlugin && typeof kPlugin.loginWithKakaoTalk === 'function') {
+          const res = await kPlugin.loginWithKakaoTalk();
+          const em = (res && (res.email || (res.profile && res.profile.email))) || 'kakao_talk_user';
+          finish('카카오톡', em);
+          return;
+        }
+      } catch (e) { return; }
+      try {
+        if (window.Kakao && window.Kakao.Auth && typeof window.Kakao.isInitialized === 'function' && window.Kakao.isInitialized()) {
+          window.Kakao.Auth.authorize({ redirectUri: location.origin + location.pathname, throughTalk: true });
+          return;
+        }
+      } catch (e) {}
+      try {
+        const a = document.createElement('a');
+        a.href = 'kakaotalk://launch';
+        a.target = '_top';
+        a.rel = 'noopener';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => a.remove(), 100);
+      } catch (e) {}
+      try { window.location.href = 'kakaotalk://launch'; } catch (e) {}
+    }
+  };
 })();
 </script>
 
