@@ -1739,6 +1739,55 @@
     }
     @keyframes caFadeIn { from { opacity: 0; } to { opacity: 1; } }
 
+
+    /* ===== Base Settings (내정보 · 구독관리 · FAQ · 관리방 · 기기 가입제한) ===== */
+    .th-flat-row {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 10px; border: none; background: transparent; border-radius: 10px;
+      color: #111827; font-size: 13.5px; font-weight: 500; cursor: pointer;
+      transition: background 0.14s ease; text-align: left;
+    }
+    .th-flat-row:hover, .th-flat-row:active { background: #e5e7eb; }
+    .th-flat-row.danger { color: #b91c1c; }
+    .th-flat-divider { height: 1px; background: #e5e7eb; margin: 2px 6px; }
+    .th-faq-cat-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; -webkit-overflow-scrolling: touch; }
+    .th-faq-cat-tab {
+      flex-shrink: 0; padding: 6px 12px; border-radius: 999px; border: 1px solid #e5e7eb;
+      background: #ffffff; color: #6b7280; font-size: 12px; font-weight: 500; cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .th-faq-cat-tab.active { background: #e5e7eb; color: #111827; border-color: #d1d5db; font-weight: 600; }
+    .th-faq-item { background: #f3f4f6; border-radius: 12px; margin-bottom: 8px; overflow: hidden; }
+    .th-faq-item summary {
+      list-style: none; padding: 13px 14px; cursor: pointer; display: flex;
+      align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 13px; font-weight: 500; color: #111827; line-height: 1.45;
+    }
+    .th-faq-item summary::-webkit-details-marker { display: none; }
+    .th-faq-item[open] summary .th-faq-chev { transform: rotate(180deg); }
+    .th-faq-chev { transition: transform 0.18s ease; flex-shrink: 0; color: #6b7280; }
+    .th-faq-ans { padding: 0 14px 13px; font-size: 12.4px; color: #374151; line-height: 1.6; border-top: 1px solid #e5e7eb; padding-top: 10px; }
+    .th-ios-alert-backdrop {
+      position: fixed; inset: 0; z-index: 99999; background: rgba(15, 23, 42, 0.42);
+      display: none; align-items: center; justify-content: center; padding: 24px;
+    }
+    .th-ios-alert-backdrop.open { display: flex; }
+    .th-ios-alert-box {
+      width: 274px; max-width: 100%; border-radius: 14px; overflow: hidden;
+      background: rgba(248, 248, 250, 0.92);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      backdrop-filter: blur(22px) saturate(180%);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+      text-align: center; color: #111827;
+    }
+    .th-ios-alert-msg { padding: 20px 18px 18px; font-size: 14px; font-weight: 500; line-height: 1.48; color: #111827; word-break: keep-all; }
+    .th-ios-alert-btn {
+      width: 100%; border: none; border-top: 1px solid rgba(60, 60, 67, 0.22);
+      background: transparent; padding: 12px 16px; font-size: 16px; font-weight: 600;
+      color: #007aff; cursor: pointer;
+    }
+    .th-ios-alert-btn:active { background: rgba(0, 0, 0, 0.06); }
+
 </style>
 </head>
 <body>
@@ -1927,7 +1976,10 @@
         { id: 'semester', group: '업무 · 백업', ico: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>', label: '마감 점검', desc: '학기별 주요 행정·기록 체크리스트' },
         { id: 'ai', group: '업무 · 백업', ico: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 3v4M21 5h-4M5 17v4M7 19H3"/></svg>', label: 'AI 도우미', desc: '비용 0원 · 기기 내부 전용 초안·브리핑' },
         { id: 'backup', group: '업무 · 백업', ico: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>', label: '설정 · 백업', desc: '교사 모드, 학년도 환경, 데이터 백업' },
-        { id: 'faq', group: 'FAQ', ico: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>', label: 'FAQ', desc: '자주묻는 질문 · 보안 · 백업 안내' }
+        { id: 'profile', group: '계정 · 구독 · 지원', ico: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>', label: '내정보', desc: '계정 상태 · 로그인 · 회원가입 · 회원탈퇴' },
+        { id: 'subscription', group: '계정 · 구독 · 지원', ico: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>', label: '구독관리', desc: '인앱결제 요금제 · 구매 복원 · 환불정책' },
+        { id: 'faq', group: '계정 · 구독 · 지원', ico: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>', label: 'FAQ', desc: '1:1 질문 · 자주묻는 질문' },
+        { id: 'admin', group: '계정 · 구독 · 지원', ico: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>', label: '관리방', desc: '회원 1:1 질문 · 환불 · 요청 통합 회신' }
       ];
 
       const UI_ICONS = {
@@ -2196,6 +2248,7 @@
         let html = '';
         let lastGroup = '';
         CATEGORIES.forEach(cat => {
+          if (cat.id === 'admin' && !isThAdmin()) return;
           if (cat.group !== lastGroup) {
             html += `<div class="drawer-section-lbl">${esc(cat.group)}</div>`;
             lastGroup = cat.group;
@@ -4828,6 +4881,7 @@
 
       document.getElementById('btn-logout').addEventListener('click', () => {
         state.autoLoggedIn = false;
+        state.isAdminSession = false;
         saveState();
         closeDrawer();
         currentLoginQuote = '';
@@ -4875,13 +4929,14 @@
             <div style="text-align:center;margin-top:10px;">
               <button type="button" id="btn-guest-try" style="border:none;background:transparent;color:var(--muted);font-size:11.5px;cursor:pointer;text-decoration:underline;">먼저 둘러보기 (가입 없이 체험)</button>
             </div>
-            <div style="margin-top:74px;padding-top:16px;border-top:1px solid rgba(15,23,42,0.1);">
-              <div style="font-size:11px;color:var(--muted);text-align:center;font-weight:600;">간편 접속</div>
-              <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px 8px;margin-top:8px;">
-                <button type="button" id="btn-social-apple" style="border:1px solid rgba(15,23,42,0.2);border-radius:8px;padding:6.5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;background:#000000;color:#e2e8f0;"><svg width="12" height="12" viewBox="0 0 170 170" fill="currentColor"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.05-7.88-9.16-16.92-12.33-27.14-3.17-10.22-4.76-20.03-4.76-29.43 0-11.42 2.86-21.09 8.58-29.01 5.72-7.92 13.06-12.01 22.02-12.27 4.71 0 10.25 1.46 16.64 4.38 6.39 2.92 10.48 4.41 12.27 4.48 1.45 0 5.91-1.72 13.39-5.15 7.48-3.43 13.79-4.91 18.93-4.44 13.99 1.13 24.49 6.66 31.51 16.59-12.51 7.58-18.69 18.21-18.54 31.89.15 10.65 4.02 19.51 11.61 26.58 5.28 5.01 11.44 8.03 18.48 9.06-.92 2.91-1.93 5.75-3.04 8.53zM119.22 31.01c0 8.33-3.04 16.1-9.12 23.31-7.33 8.59-16.21 13.54-25.86 12.76-.12-.98-.19-2.02-.19-3.11 0-7.99 3.47-16.53 9.65-23.6 3.09-3.55 7.01-6.51 11.76-8.87 4.75-2.36 9.25-3.66 13.5-3.9.17 1.15.26 2.29.26 3.41z"/></svg>Apple로 로그인</button>
-                <button type="button" id="btn-social-kakao" style="border:none;border-radius:8px;padding:6.5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;background:rgba(254,229,0,0.85);color:#191919;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.87 5.31 4.68 6.72-.16.58-.58 2.1-.66 2.43-.11.42.15.41.32.3.13-.09 2.13-1.45 2.99-2.04.86.13 1.75.2 2.67.2 5.52 0 10-3.58 10-8.01C22 6.58 17.52 3 12 3z"/></svg>카카오톡</button>
-                <button type="button" id="btn-social-google" style="border:1px solid #cfd4eb;border-radius:8px;padding:6.5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;background:#e6e8f5;color:#111827;"><svg width="13" height="13" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/><path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/><path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>구글</button>
-                <button type="button" id="btn-social-phone" style="border:1px solid rgba(59,130,246,0.28);border-radius:8px;padding:6.5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;background:rgba(59,130,246,0.16);color:#1e3a8a;">휴대폰</button>
+            <div style="margin-top:44px;padding-top:14px;border-top:1px solid rgba(15,23,42,0.1);">
+              <div style="font-size:11px;color:var(--muted);text-align:center;font-weight:500;">간편 접속</div>
+              <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;">
+                <button type="button" id="btn-social-apple" aria-label="Apple로 로그인" title="Apple" style="width:42px;height:42px;border-radius:50%;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;background:#000000;color:#ffffff;"><svg width="19" height="19" viewBox="0 0 170 170" fill="currentColor"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.05-7.88-9.16-16.92-12.33-27.14-3.17-10.22-4.76-20.03-4.76-29.43 0-11.42 2.86-21.09 8.58-29.01 5.72-7.92 13.06-12.01 22.02-12.27 4.71 0 10.25 1.46 16.64 4.38 6.39 2.92 10.48 4.41 12.27 4.48 1.45 0 5.91-1.72 13.39-5.15 7.48-3.43 13.79-4.91 18.93-4.44 13.99 1.13 24.49 6.66 31.51 16.59-12.51 7.58-18.69 18.21-18.54 31.89.15 10.65 4.02 19.51 11.61 26.58 5.28 5.01 11.44 8.03 18.48 9.06-.92 2.91-1.93 5.75-3.04 8.53zM119.22 31.01c0 8.33-3.04 16.1-9.12 23.31-7.33 8.59-16.21 13.54-25.86 12.76-.12-.98-.19-2.02-.19-3.11 0-7.99 3.47-16.53 9.65-23.6 3.09-3.55 7.01-6.51 11.76-8.87 4.75-2.36 9.25-3.66 13.5-3.9.17 1.15.26 2.29.26 3.41z"/></svg></button>
+                <button type="button" id="btn-social-kakao" aria-label="카카오톡 로그인" title="카카오톡" style="width:42px;height:42px;border-radius:50%;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;background:#FEE500;color:#191919;"><svg width="21" height="21" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.87 5.31 4.68 6.72-.16.58-.58 2.1-.66 2.43-.11.42.15.41.32.3.13-.09 2.13-1.45 2.99-2.04.86.13 1.75.2 2.67.2 5.52 0 10-3.58 10-8.01C22 6.58 17.52 3 12 3z"/></svg></button>
+                <button type="button" id="btn-social-naver" aria-label="네이버 로그인" title="네이버" style="width:42px;height:42px;border-radius:50%;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;background:#03C75A;color:#ffffff;"><svg width="17" height="17" viewBox="0 0 24 24" fill="#ffffff"><path d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/></svg></button>
+                <button type="button" id="btn-social-google" aria-label="구글 로그인" title="구글" style="width:42px;height:42px;border-radius:50%;border:1px solid #e5e7eb;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;background:#ffffff;"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/><path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/><path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg></button>
+                <button type="button" id="btn-social-phone" aria-label="휴대폰 로그인" title="휴대폰" style="width:42px;height:42px;border-radius:50%;border:1px solid #bfdbfe;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;background:#eff6ff;color:#2563eb;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></button>
               </div>
             </div>
           </div>
@@ -4987,7 +5042,10 @@
         `;
 
         if (!isSignup) {
-          document.getElementById('btn-go-signup').onclick = () => { authMode = 'signup'; authStep = 'login'; render(); };
+          document.getElementById('btn-go-signup').onclick = () => {
+            if (hasThDeviceRegisteredAccount()) { showThDeviceBlockModal(); return; }
+            authMode = 'signup'; authStep = 'login'; render();
+          };
           document.getElementById('btn-guest-try').onclick = () => {
             if (!state.teacher || !state.teacher.name) state.teacher = { school: 'OO학교 · 체험 모드', name: '체험 선생님' };
             state.autoLoggedIn = false;
@@ -5008,18 +5066,25 @@
           window.__thToast = showToast;
           document.getElementById('btn-social-apple').onclick = () => window.TeacherSocialAuth && window.TeacherSocialAuth.appleSignIn();
           document.getElementById('btn-social-kakao').onclick = () => window.TeacherSocialAuth && window.TeacherSocialAuth.launchKakaoTalkApp();
+          document.getElementById('btn-social-naver').onclick = () => window.__thFinishSocialLogin && window.__thFinishSocialLogin('네이버', 'naver_teacher@naver.com');
           document.getElementById('btn-social-google').onclick = () => window.TeacherSocialAuth && window.TeacherSocialAuth.openIosGoogleConsent();
           document.getElementById('btn-social-phone').onclick = () => window.TeacherSocialAuth && window.TeacherSocialAuth.openIosPhoneSheet();
           document.getElementById('btn-do-login').onclick = () => {
             const id = document.getElementById('login-id').value.trim();
             const pin = document.getElementById('login-pin').value.trim();
             if (!id || !pin) return showToast('아이디와 비밀번호를 입력해 주세요.');
-            if (state.account && state.account.id && state.account.password) {
-              if (id !== state.account.id || pin !== state.account.password) {
-                return showToast('아이디 또는 비밀번호가 일치하지 않습니다.');
-              }
+            const isDevLogin = (id.toLowerCase() === 'admin' || id === '관리자');
+            if (isDevLogin) {
+              state.isAdminSession = true;
             } else {
-              state.account = { id, password: pin };
+              state.isAdminSession = false;
+              if (state.account && state.account.id && state.account.password) {
+                if (id !== state.account.id || pin !== state.account.password) {
+                  return showToast('아이디 또는 비밀번호가 일치하지 않습니다.');
+                }
+              } else {
+                state.account = { id, password: pin };
+              }
             }
             state.autoLoggedIn = true;
             saveState(); authStep = 'main'; render();
@@ -5214,12 +5279,17 @@
             const pin = document.getElementById('signup-pin').value.trim();
             if (!id) return showToast('로그인에 사용할 아이디(이메일)를 입력해 주세요.');
             if (pin.length < 4) return showToast('비밀번호를 4자 이상 입력해 주세요.');
+            if (id.toLowerCase() !== 'admin' && hasThDeviceRegisteredAccount()) {
+              showThDeviceBlockModal();
+              return;
+            }
             if (!state.schoolConfig) state.schoolConfig = { year: '2026', grade: '1', room: '1', maxPeriod: '6' };
             state.schoolConfig.grade = grade === '전담' ? '' : grade;
             state.schoolConfig.room = room === '전담' ? '' : room;
             state.teacher = { school, name };
             state.account = { id, password: pin };
             state.autoLoggedIn = true;
+            if (id.toLowerCase() !== 'admin') markThDeviceAccountRegistered(id);
             saveState();
             authMode = 'login';
             authStep = 'main';
@@ -5246,32 +5316,449 @@
       }
 
 
-      function renderFaqScreen(view) {
+      // ===== AliExpress-Style Persistent Device Registration Guard (survives logout & withdrawal) =====
+      const TH_DEVICE_GUARD_KEY = 'thDeviceGuard_v1';
+      let thDeviceGuardMem = false;
+
+      function readThDeviceGuardLS() {
+        try {
+          const raw = localStorage.getItem(TH_DEVICE_GUARD_KEY);
+          if (!raw) return false;
+          const obj = JSON.parse(raw);
+          return !!(obj && obj.registered);
+        } catch (e) { return false; }
+      }
+
+      function syncThDeviceGuardIDB(markNow, accountId) {
+        try {
+          if (!window.indexedDB) return;
+          const req = indexedDB.open('ThDeviceGuardDB', 1);
+          req.onupgradeneeded = (ev) => {
+            const db = ev.target.result;
+            if (!db.objectStoreNames.contains('guard')) db.createObjectStore('guard');
+          };
+          req.onsuccess = (ev) => {
+            const db = ev.target.result;
+            if (markNow) {
+              const tx = db.transaction('guard', 'readwrite');
+              tx.objectStore('guard').put({ registered: true, at: new Date().toISOString(), id: accountId || '' }, 'device');
+            } else {
+              const tx = db.transaction('guard', 'readonly');
+              const gReq = tx.objectStore('guard').get('device');
+              gReq.onsuccess = () => {
+                if (gReq.result && gReq.result.registered) {
+                  thDeviceGuardMem = true;
+                  try {
+                    if (!localStorage.getItem(TH_DEVICE_GUARD_KEY)) {
+                      localStorage.setItem(TH_DEVICE_GUARD_KEY, JSON.stringify(gReq.result));
+                    }
+                  } catch (e) {}
+                }
+              };
+            }
+          };
+        } catch (e) {}
+      }
+
+      function hasThDeviceRegisteredAccount() {
+        return thDeviceGuardMem || readThDeviceGuardLS();
+      }
+
+      function markThDeviceAccountRegistered(accountId) {
+        thDeviceGuardMem = true;
+        try {
+          localStorage.setItem(TH_DEVICE_GUARD_KEY, JSON.stringify({ registered: true, at: new Date().toISOString(), id: accountId || '' }));
+        } catch (e) {}
+        syncThDeviceGuardIDB(true, accountId);
+      }
+
+      function showThDeviceBlockModal() {
+        const el = document.getElementById('th-ios-device-block');
+        if (el) el.classList.add('open');
+      }
+      document.getElementById('th-ios-device-block-ok')?.addEventListener('click', () => {
+        document.getElementById('th-ios-device-block')?.classList.remove('open');
+      });
+      syncThDeviceGuardIDB(false);
+
+      // ===== Shared 1:1 Inquiry & Admin Board Store =====
+      const TH_INQUIRY_PREFIXES = ['[1:1질문]', '[이용권·초대]', '[환불요청]', '[불만·신고]', '[기타요청]'];
+      function ensureThSupportState() {
+        if (!Array.isArray(state.inquiries)) state.inquiries = [];
+        if (!state.subscription) state.subscription = { plan: 'free', label: '무료 기본 이용 중', updatedAt: '' };
+      }
+
+      // ===== 1. 내정보 (Profile · Login · Signup · Withdraw) =====
+      function renderProfileScreen(view) {
+        ensureThSupportState();
+        const t = state.teacher || { school: 'OO학교', name: '선생님' };
+        const acc = state.account || { id: '', password: '' };
+        const isLoggedIn = !!(state.autoLoggedIn && acc.id);
+        const chevSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#9ca3af;"><polyline points="9 18 15 12 9 6"/></svg>';
+
         view.innerHTML = `
-          <div class="card" style="padding:18px 16px;">
-            <div style="font-size:15px;font-weight:800;color:#111827;margin-bottom:4px;">❓ 자주묻는 질문 (FAQ)</div>
-            <div style="font-size:12px;color:#6b7280;margin-bottom:14px;">스마트 교무수첩 이용·보안·백업 관련 핵심 안내입니다.</div>
-            <div style="display:flex;flex-direction:column;gap:10px;">
-              <div style="padding:12px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;">
-                <div style="font-size:12.8px;font-weight:800;color:#1e3a8a;margin-bottom:4px;">Q1. 학생 명렬·출결·누가기록이 외부 서버로 전송되나요?</div>
-                <div style="font-size:12px;color:#334155;line-height:1.55;">아니요. 모든 학생·학급 데이터는 선생님 기기 내부(localStorage)에만 100% 안전하게 저장되며, 외부 서버나 유료 AI API로 전송되지 않습니다.</div>
+          <div class="card" style="padding:18px 16px;margin-bottom:12px;">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+              <div style="width:44px;height:44px;border-radius:50%;background:#f3f4f6;display:flex;align-items:center;justify-content:center;color:#374151;flex-shrink:0;">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
               </div>
-              <div style="padding:12px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;">
-                <div style="font-size:12.8px;font-weight:800;color:#1e3a8a;margin-bottom:4px;">Q2. 기기를 바꾸거나 학년도가 바뀔 때 데이터 백업은 어떻게 하나요?</div>
-                <div style="font-size:12px;color:#334155;line-height:1.55;">메뉴의 [설정 · 백업]에서 JSON 전체 백업 파일로 내보내거나 CSV로 저장할 수 있으며, 새 기기에서 복원 버튼으로 즉시 불러올 수 있습니다.</div>
+              <div style="min-width:0;flex:1;">
+                <div style="font-size:15px;font-weight:700;color:#111827;">${esc(t.name || '선생님')}</div>
+                <div style="font-size:12px;color:#6b7280;margin-top:2px;">${esc(t.school || '학교 미설정')}</div>
               </div>
-              <div style="padding:12px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;">
-                <div style="font-size:12.8px;font-weight:800;color:#1e3a8a;margin-bottom:4px;">Q3. 학교 정보·급식표·학사일정 조회는 무료인가요?</div>
-                <div style="font-size:12px;color:#334155;line-height:1.55;">네. 교육부 나이스(NEIS) 교육정보 개방 포털 공식 무료 공공데이터를 연동해 별도 요금 없이 이용하실 수 있습니다.</div>
-              </div>
-              <div style="padding:12px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;">
-                <div style="font-size:12.8px;font-weight:800;color:#1e3a8a;margin-bottom:4px;">Q4. 오른쪽 하단 파란 AI 버튼은 어떤 기능인가요?</div>
-                <div style="font-size:12px;color:#334155;line-height:1.55;">비용 0원 온디바이스 AI 교무 도우미 상담창입니다. 오늘 일정·출결 브리핑, 생기부 문구, 가정통신문 초안 등을 즉시 상담해 드립니다.</div>
-              </div>
+              <span style="font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px;background:${isLoggedIn ? '#e5e7eb' : '#f3f4f6'};color:#111827;">${isLoggedIn ? '로그인됨' : '체험/로그아웃'}</span>
             </div>
-            <button type="button" onclick="window.ThAiChat && window.ThAiChat.open()" style="margin-top:14px;width:100%;padding:11px;border-radius:10px;border:none;background:#2563eb;color:#ffffff;font-size:12.8px;font-weight:700;cursor:pointer;">✨ AI 교무 도우미 상담창 열기</button>
+            <div style="padding:11px 12px;border-radius:10px;background:#f8fafc;font-size:12.2px;color:#4b5563;display:flex;justify-content:space-between;align-items:center;">
+              <span>계정 아이디</span>
+              <span style="color:#111827;font-weight:500;">${esc(acc.id || '미등록')}</span>
+            </div>
+          </div>
+
+          <div class="card" style="padding:8px 10px;">
+            <button type="button" class="th-flat-row" id="th-prof-login">
+              <span>${isLoggedIn ? '로그아웃' : '로그인'}</span>
+              ${chevSvg}
+            </button>
+            <div class="th-flat-divider"></div>
+            <button type="button" class="th-flat-row" id="th-prof-signup">
+              <span>회원가입</span>
+              ${chevSvg}
+            </button>
+            <div class="th-flat-divider"></div>
+            <button type="button" class="th-flat-row danger" id="th-prof-withdraw">
+              <span>회원탈퇴</span>
+              ${chevSvg}
+            </button>
+          </div>
+          <div style="font-size:11.5px;color:#6b7280;line-height:1.55;padding:10px 4px 0;">
+            부정 중복 가입 방지를 위해 1기기당 무료 신규 계정 등록은 1회로 제한되며, 로그아웃 또는 회원탈퇴 후에도 기기 등록 이력은 안전하게 유지됩니다.
           </div>
         `;
+
+        document.getElementById('th-prof-login').onclick = () => {
+          state.autoLoggedIn = false;
+          state.isAdminSession = false;
+          saveState();
+          currentLoginQuote = '';
+          authMode = 'login';
+          authStep = 'login';
+          render();
+          showToast(isLoggedIn ? '로그아웃되었습니다.' : '로그인 화면으로 이동합니다.');
+        };
+        document.getElementById('th-prof-signup').onclick = () => {
+          if (hasThDeviceRegisteredAccount()) {
+            showThDeviceBlockModal();
+            return;
+          }
+          authMode = 'signup';
+          authStep = 'login';
+          render();
+        };
+        document.getElementById('th-prof-withdraw').onclick = () => {
+          if (!confirm('정말 회원탈퇴 하시겠습니까?\n계정 정보와 자동 로그인 세션이 삭제되며, 동일 기기에서의 중복 신규 가입은 제한됩니다.')) return;
+          state.account = { id: '', password: '' };
+          state.autoLoggedIn = false;
+          state.isAdminSession = false;
+          saveState();
+          currentLoginQuote = '';
+          authMode = 'login';
+          authStep = 'login';
+          render();
+          showToast('회원탈퇴가 완료되었습니다.');
+        };
+      }
+
+      // ===== 2. 구독관리 (IAP Pricing · Restore · EULA/Privacy · Policy Box) =====
+      function renderSubscriptionScreen(view) {
+        ensureThSupportState();
+        const curPlan = state.subscription.plan || 'free';
+        const plans = [
+          { id: 'pass30', name: '30일 단기 패스', badge: '비갱신 1회 결제', price: '₩4,300', sub: '30일 이용 · 자동 갱신 없음' },
+          { id: 'monthly', name: '월간 구독', badge: '자동 갱신', price: '₩3,200 / 월', sub: '매월 자동 결제 · 언제든 해지 가능' },
+          { id: 'annual', name: '연간 구독', badge: '20%↓ 추천', price: '₩30,700 / 년', sub: '월 약 2,558원 · 12개월 통합 이용' }
+        ];
+
+        view.innerHTML = `
+          <div class="card" style="padding:18px 16px;margin-bottom:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+              <div style="font-size:15px;font-weight:700;color:#111827;">구독관리</div>
+              <span style="font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:#e5e7eb;color:#111827;">${esc(state.subscription.label || '무료 기본 이용 중')}</span>
+            </div>
+            <div style="font-size:12.2px;color:#6b7280;margin-bottom:14px;">Apple App Store · Google Play 공식 인앱결제 기준 요금제입니다.</div>
+
+            <div style="display:flex;flex-direction:column;gap:9px;">
+              ${plans.map(p => {
+                const active = curPlan === p.id;
+                return `
+                  <div style="padding:14px;border-radius:12px;border:1.5px solid ${active ? '#9ca3af' : '#e5e7eb'};background:${active ? '#f3f4f6' : '#ffffff'};display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                    <div>
+                      <div style="display:flex;align-items:center;gap:6px;">
+                        <span style="font-size:13.5px;font-weight:600;color:#111827;">${p.name}</span>
+                        <span style="font-size:10.5px;padding:2px 7px;border-radius:999px;background:#e5e7eb;color:#374151;font-weight:500;">${p.badge}</span>
+                      </div>
+                      <div style="font-size:11.5px;color:#6b7280;margin-top:3px;">${p.sub}</div>
+                    </div>
+                    <div style="text-align:right;flex-shrink:0;">
+                      <div style="font-size:14px;font-weight:700;color:#111827;">${p.price}</div>
+                      <button type="button" data-th-buy-plan="${p.id}" data-th-buy-label="${p.name}" style="margin-top:5px;padding:5px 11px;border-radius:8px;border:1px solid #d1d5db;background:${active ? '#e5e7eb' : '#ffffff'};color:#111827;font-size:11.5px;font-weight:500;cursor:pointer;">${active ? '이용 중' : '선택'}</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <button type="button" id="th-btn-restore-iap" style="margin-top:12px;width:100%;padding:11px;border-radius:10px;border:1px solid #e5e7eb;background:#f9fafb;color:#111827;font-size:12.5px;font-weight:500;cursor:pointer;">이전 구매 복원하기 (Restore Purchases)</button>
+
+            <div style="display:flex;justify-content:center;gap:14px;margin-top:12px;font-size:11.8px;">
+              <button type="button" id="th-btn-eula" style="border:none;background:transparent;color:#4b5563;text-decoration:underline;cursor:pointer;">이용약관 (EULA)</button>
+              <span style="color:#d1d5db;">|</span>
+              <button type="button" id="th-btn-privacy" style="border:none;background:transparent;color:#4b5563;text-decoration:underline;cursor:pointer;">개인정보처리방침</button>
+            </div>
+          </div>
+
+          <div class="card" style="padding:15px 16px;background:#f9fafb;">
+            <div style="font-size:13px;font-weight:600;color:#111827;margin-bottom:8px;">결제 안내 및 환불규정 · 이용정책</div>
+            <ul style="margin:0;padding-left:16px;font-size:11.8px;color:#4b5563;line-height:1.65;display:flex;flex-direction:column;gap:4px;">
+              <li>모든 유료 결제는 Apple ID 또는 Google Play 계정을 통한 인앱결제로 안전하게 청구됩니다.</li>
+              <li>월간(₩3,200) 및 연간(₩30,700) 구독은 기간 만료 최소 24시간 전에 해지하지 않으면 동일 조건으로 자동 갱신됩니다.</li>
+              <li>30일 단기 패스(₩4,300)는 1회성 비갱신 상품으로, 만료 시 자동 결제되지 않습니다.</li>
+              <li>구독 해지 및 환불은 Apple App Store [설정 &gt; Apple 계정 &gt; 구독] 또는 Google Play [결제 및 정기 결제]에서 직접 관리할 수 있으며, 환불 요청 시 FAQ의 1:1 질문([환불요청])으로도 안내받으실 수 있습니다.</li>
+            </ul>
+          </div>
+        `;
+
+        view.querySelectorAll('[data-th-buy-plan]').forEach(btn => {
+          btn.onclick = () => {
+            const planId = btn.dataset.thBuyPlan;
+            const label = btn.dataset.thBuyLabel;
+            state.subscription = { plan: planId, label: label + ' 이용 중', updatedAt: new Date().toISOString() };
+            saveState();
+            renderSubscriptionScreen(view);
+            showToast(label + ' 선택이 반영되었습니다. (스토어 출시 빌드에서 실제 인앱결제 창이 호출됩니다)');
+          };
+        });
+        document.getElementById('th-btn-restore-iap').onclick = () => {
+          showToast('이전 구매 내역을 확인했습니다. 현재 상태: ' + (state.subscription.label || '무료 기본 이용 중'));
+        };
+        document.getElementById('th-btn-eula').onclick = () => {
+          alert('[이용약관 (EULA)]\n\n1. 스마트 교무수첩은 30일 단기 패스(₩4,300, 비갱신), 월간 구독(₩3,200/월), 연간 구독(₩30,700/년, 20% 할인) 요금제를 제공합니다.\n2. 자동 갱신 구독은 만료 24시간 전까지 스토어 설정에서 해지할 수 있습니다.\n3. 모든 학생·학급 기록은 기기 내부 저장소에만 보관됩니다.');
+        };
+        document.getElementById('th-btn-privacy').onclick = () => {
+          alert('[개인정보처리방침]\n\n스마트 교무수첩은 학생 명렬·출결·누가기록을 외부 서버로 전송하지 않으며, 100% 기기 내부 저장소에만 보관합니다. 부정 가입 방지를 위한 기기 등록 여부 플래그만 기기 내부에 저장됩니다.');
+        };
+      }
+
+      // ===== 3. FAQ (1:1 질문 + 5개 카테고리 자주묻는질문) =====
+      let thFaqActiveCat = '학급·출결';
+      const TH_FAQ_DATA = {
+        '학급·출결': [
+          { q: '학생 명렬·출결·누가기록이 외부 서버로 전송되나요?', a: '아니요. 모든 학생·학급 데이터는 선생님 기기 내부 저장소에만 100% 보관되며 외부 서버나 유료 AI API로 전송되지 않습니다.' },
+          { q: '16종 출결 상태와 증빙서류 체크는 어떻게 활용하나요?', a: '[출결관리] 탭에서 학생별 일간·월간 출결을 원터치로 기록하고, 질병·출석인정 서류 제출 여부까지 한눈에 점검할 수 있습니다.' }
+        ],
+        '수업·평가': [
+          { q: '학교 정보·급식표·학사일정 조회는 무료인가요?', a: '네. 교육부 나이스(NEIS) 교육정보 개방 포털 공식 무료 공공데이터를 연동해 별도 요금 없이 이용하실 수 있습니다.' },
+          { q: '수업일지와 학생평가 기록은 학기말에 정리할 수 있나요?', a: '[수업일지]와 [학생평가]에 기록한 내용은 과목·영역별로 자동 누적되어 학기말 마감 점검 및 생기부 참고 자료로 바로 활용할 수 있습니다.' }
+        ],
+        '구독': [
+          { q: '유료 요금제 구성과 가격은 어떻게 되나요?', a: '30일 단기 패스 ₩4,300(비갱신 1회 결제), 월간 구독 ₩3,200, 연간 구독 ₩30,700(20% 할인, 월 약 2,558원) 중 선택하실 수 있습니다.' },
+          { q: '환불이나 구독 해지는 어디서 신청하나요?', a: 'Apple App Store 또는 Google Play 구독 설정에서 즉시 해지할 수 있으며, 환불 안내가 필요하시면 위 1:1 질문에서 [환불요청] 말머리로 남겨주세요.' }
+        ],
+        '계정': [
+          { q: '회원가입 시 기기 제한 안내가 뜨는 이유가 무엇인가요?', a: '부정 중복 가입 방지를 위해 1기기당 무료 신규 계정 등록은 1회로 제한됩니다. 기존 계정으로 로그인하시거나 [1:1질문]으로 문의해 주세요.' },
+          { q: '로그아웃과 회원탈퇴는 어디서 할 수 있나요?', a: '좌측 메뉴의 [내정보] 화면에서 로그인·로그아웃·회원가입·회원탈퇴를 간편하게 관리하실 수 있습니다.' }
+        ],
+        '보안·백업': [
+          { q: '기기를 바꾸거나 학년도가 바뀔 때 데이터 백업은 어떻게 하나요?', a: '메뉴의 [설정 · 백업]에서 JSON 전체 백업 파일로 내보내거나 CSV로 저장할 수 있으며, 새 기기에서 복원 버튼으로 즉시 불러올 수 있습니다.' },
+          { q: '오른쪽 하단 파란 AI 버튼은 외부 유료 API를 쓰나요?', a: '아니요. 비용 0원 온디바이스 AI 교무 도우미 상담창으로 외부 전송 없이 일정·출결 브리핑과 문구 초안을 도와드립니다.' }
+        ]
+      };
+
+      function renderFaqScreen(view) {
+        ensureThSupportState();
+        const cats = Object.keys(TH_FAQ_DATA);
+        if (!TH_FAQ_DATA[thFaqActiveCat]) thFaqActiveCat = cats[0];
+        const chevSvg = '<svg class="th-faq-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+        const myItems = state.inquiries.slice().reverse();
+
+        view.innerHTML = `
+          <div class="card" style="padding:18px 16px;margin-bottom:12px;">
+            <div style="font-size:15px;font-weight:700;color:#111827;margin-bottom:4px;">1:1 질문</div>
+            <div style="font-size:12px;color:#6b7280;margin-bottom:12px;">말머리를 선택해 남겨주시면 관리방에 자동 연동되어 답변을 드립니다.</div>
+
+            <div style="display:flex;gap:8px;margin-bottom:8px;">
+              <select id="th-inq-prefix" class="select" style="width:132px;flex-shrink:0;font-size:12.5px;">
+                ${TH_INQUIRY_PREFIXES.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('')}
+              </select>
+              <input id="th-inq-title" class="input" style="flex:1;font-size:13px;" placeholder="제목을 입력해 주세요" />
+            </div>
+            <textarea id="th-inq-body" class="input" style="width:100%;min-height:228px;resize:vertical;font-size:13px;line-height:1.6;padding:12px;" placeholder="문의하실 내용(환불요청, 이용권, 기능 문의, 불편사항 등)을 자세히 적어 주세요."></textarea>
+            <button type="button" id="th-inq-submit" style="margin-top:10px;width:100%;padding:11px;border-radius:10px;border:1px solid #d1d5db;background:#e5e7eb;color:#111827;font-size:13px;font-weight:600;cursor:pointer;">1:1 질문 등록하기</button>
+
+            ${myItems.length ? `
+              <div style="margin-top:16px;padding-top:14px;border-top:1px solid #e5e7eb;">
+                <div style="font-size:12.5px;font-weight:600;color:#374151;margin-bottom:8px;">내 1:1 질문 내역 (${myItems.length})</div>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  ${myItems.map(item => `
+                    <div style="padding:12px;border-radius:11px;background:#f9fafb;border:1px solid #e5e7eb;">
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">
+                        <span style="font-size:11px;font-weight:600;padding:2px 7px;border-radius:6px;background:#e5e7eb;color:#111827;">${esc(item.prefix)}</span>
+                        <span style="font-size:11px;font-weight:600;color:${item.reply ? '#047857' : '#6b7280'};">${item.reply ? '회신·처리완료' : '확인대기'}</span>
+                      </div>
+                      <div style="font-size:13px;font-weight:600;color:#111827;margin-bottom:4px;">${esc(item.title)}</div>
+                      <div style="font-size:12.2px;color:#4b5563;line-height:1.55;white-space:pre-wrap;">${esc(item.body)}</div>
+                      <div style="font-size:11px;color:#9ca3af;margin-top:6px;">${esc(item.createdAt)}</div>
+                      ${item.reply ? `
+                        <div style="margin-top:10px;padding:10px 12px;border-radius:9px;background:#eff6ff;border:1px solid #dbeafe;">
+                          <div style="font-size:11.5px;font-weight:600;color:#1d4ed8;margin-bottom:3px;">관리자 회신 (${esc(item.repliedAt || '')})</div>
+                          <div style="font-size:12.2px;color:#1f2937;line-height:1.55;white-space:pre-wrap;">${esc(item.reply)}</div>
+                        </div>
+                      ` : ''}
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="card" style="padding:18px 16px;">
+            <div style="font-size:15px;font-weight:700;color:#111827;margin-bottom:10px;">자주묻는질문</div>
+            <div class="th-faq-cat-tabs">
+              ${cats.map(c => `<button type="button" class="th-faq-cat-tab ${c === thFaqActiveCat ? 'active' : ''}" data-th-faq-cat="${esc(c)}">${esc(c)}</button>`).join('')}
+            </div>
+            <div>
+              ${(TH_FAQ_DATA[thFaqActiveCat] || []).map(item => `
+                <details class="th-faq-item">
+                  <summary><span>${esc(item.q)}</span>${chevSvg}</summary>
+                  <div class="th-faq-ans">${esc(item.a)}</div>
+                </details>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        document.getElementById('th-inq-submit').onclick = () => {
+          const prefix = document.getElementById('th-inq-prefix').value;
+          const title = document.getElementById('th-inq-title').value.trim();
+          const body = document.getElementById('th-inq-body').value.trim();
+          if (!title) return showToast('질문 제목을 입력해 주세요.');
+          if (!body) return showToast('질문 내용을 입력해 주세요.');
+          const t = state.teacher || { name: '선생님' };
+          const acc = state.account || { id: '' };
+          const now = new Date();
+          const stamp = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+          state.inquiries.push({
+            id: 'inq_' + Date.now(),
+            prefix,
+            title,
+            body,
+            author: t.name || '선생님',
+            accountId: acc.id || '미로그인',
+            createdAt: stamp,
+            reply: '',
+            repliedAt: ''
+          });
+          saveState();
+          renderFaqScreen(view);
+          showToast('1:1 질문이 등록되어 관리방에 연동되었습니다.');
+        };
+
+        view.querySelectorAll('[data-th-faq-cat]').forEach(btn => {
+          btn.onclick = () => {
+            thFaqActiveCat = btn.dataset.thFaqCat;
+            renderFaqScreen(view);
+          };
+        });
+      }
+
+      // ===== 4. 관리방 (Admin Unified Member Request & Direct Reply Board) =====
+      function isThAdmin() {
+        const id = ((state.account && state.account.id) || '').trim().toLowerCase();
+        return !!(state.autoLoggedIn && (state.isAdminSession || id === 'admin' || id === '관리자'));
+      }
+
+      let thAdminFilter = '전체';
+      function renderAdminBoardScreen(view) {
+        if (!isThAdmin()) {
+          state.activeTab = 'dashboard';
+          renderDashboardScreen(view);
+          showToast('개발자(관리자) 전용 메뉴입니다.');
+          return;
+        }
+        ensureThSupportState();
+        const filters = ['전체', ...TH_INQUIRY_PREFIXES];
+        const allItems = state.inquiries.slice().reverse();
+        const filtered = thAdminFilter === '전체' ? allItems : allItems.filter(it => it.prefix === thAdminFilter);
+        const pendingCount = allItems.filter(it => !it.reply).length;
+
+        view.innerHTML = `
+          <div class="card" style="padding:18px 16px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+              <div style="font-size:15px;font-weight:700;color:#111827;">관리방</div>
+              <span style="font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:999px;background:#e5e7eb;color:#111827;">확인대기 ${pendingCount}건</span>
+            </div>
+            <div style="font-size:12px;color:#6b7280;margin-bottom:12px;">회원들이 FAQ 1:1 질문에 남긴 문의·환불·이용권·불만 요청이 자동 집계되며 바로 회신할 수 있습니다.</div>
+
+            <div class="th-faq-cat-tabs">
+              ${filters.map(f => `<button type="button" class="th-faq-cat-tab ${f === thAdminFilter ? 'active' : ''}" data-th-adm-f="${esc(f)}">${esc(f)}</button>`).join('')}
+            </div>
+
+            ${filtered.length === 0 ? `
+              <div style="padding:36px 14px;text-align:center;color:#6b7280;font-size:12.8px;background:#f9fafb;border-radius:12px;">
+                해당 말머리로 접수된 회원 요청이 아직 없습니다.
+              </div>
+            ` : `
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                ${filtered.map(item => `
+                  <div style="padding:14px;border-radius:12px;background:#f9fafb;border:1px solid #e5e7eb;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">
+                      <div style="display:flex;align-items:center;gap:6px;">
+                        <span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;background:#e5e7eb;color:#111827;">${esc(item.prefix)}</span>
+                        <span style="font-size:11.5px;color:#4b5563;">${esc(item.author)} (${esc(item.accountId)})</span>
+                      </div>
+                      <span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:${item.reply ? '#dcfce7' : '#fef3c7'};color:${item.reply ? '#166534' : '#92400e'};">${item.reply ? '회신·처리완료' : '확인대기'}</span>
+                    </div>
+                    <div style="font-size:13.5px;font-weight:600;color:#111827;margin-bottom:4px;">${esc(item.title)}</div>
+                    <div style="font-size:12.4px;color:#374151;line-height:1.55;white-space:pre-wrap;">${esc(item.body)}</div>
+                    <div style="font-size:11px;color:#9ca3af;margin-top:6px;">접수: ${esc(item.createdAt)}</div>
+                    ${item.reply ? `
+                      <div style="margin-top:8px;padding:9px 11px;border-radius:8px;background:#eff6ff;border:1px solid #dbeafe;font-size:12px;color:#1e3a8a;">
+                        <div style="font-weight:600;margin-bottom:2px;">등록된 회신 (${esc(item.repliedAt || '')})</div>
+                        <div style="white-space:pre-wrap;color:#1f2937;">${esc(item.reply)}</div>
+                      </div>
+                    ` : ''}
+                    <div style="display:flex;gap:6px;margin-top:10px;">
+                      <input type="text" class="input" data-th-reply-input="${esc(item.id)}" value="${esc(item.reply || '')}" placeholder="회원에게 보낼 회신 내용을 입력하세요" style="flex:1;font-size:12.5px;padding:8px 10px;" />
+                      <button type="button" data-th-reply-btn="${esc(item.id)}" style="padding:8px 14px;border-radius:9px;border:1px solid #d1d5db;background:#e5e7eb;color:#111827;font-size:12.5px;font-weight:600;cursor:pointer;flex-shrink:0;">회신</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        `;
+
+        view.querySelectorAll('[data-th-adm-f]').forEach(btn => {
+          btn.onclick = () => {
+            thAdminFilter = btn.dataset.thAdmF;
+            renderAdminBoardScreen(view);
+          };
+        });
+        view.querySelectorAll('[data-th-reply-btn]').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.dataset.thReplyBtn;
+            const inp = view.querySelector(`[data-th-reply-input="${id}"]`);
+            const text = (inp ? inp.value : '').trim();
+            if (!text) return showToast('회신 내용을 입력해 주세요.');
+            const target = state.inquiries.find(x => x.id === id);
+            if (!target) return;
+            const now = new Date();
+            target.reply = text;
+            target.repliedAt = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+            saveState();
+            renderAdminBoardScreen(view);
+            showToast('회신이 등록되어 회원의 FAQ 1:1 질문에 반영되었습니다.');
+          };
+        });
       }
 
       function render() {
@@ -5293,7 +5780,10 @@
         else if (state.activeTab === 'worklog') renderWorklogScreen(view);
         else if (state.activeTab === 'semester') renderSemesterScreen(view);
         else if (state.activeTab === 'ai') renderLocalAiScreen(view);
+        else if (state.activeTab === 'profile') renderProfileScreen(view);
+        else if (state.activeTab === 'subscription') renderSubscriptionScreen(view);
         else if (state.activeTab === 'faq') renderFaqScreen(view);
+        else if (state.activeTab === 'admin') { if (isThAdmin()) renderAdminBoardScreen(view); else { state.activeTab = 'dashboard'; renderDashboardScreen(view); } }
         else renderBackupScreen(view);
       }
 
@@ -5955,6 +6445,14 @@ AI 교무 도우미가 연결되었습니다. 오늘 학급 브리핑, 생기부
   };
 })();
 </script>
+
+
+  <div id="th-ios-device-block" class="th-ios-alert-backdrop" role="alertdialog" aria-modal="true">
+    <div class="th-ios-alert-box">
+      <div class="th-ios-alert-msg">죄송합니다, 당신은 이 장치에 더 이상 계정을 등록 할 수 없습니다.</div>
+      <button type="button" id="th-ios-device-block-ok" class="th-ios-alert-btn">오케이</button>
+    </div>
+  </div>
 
 </body>
 </html>
